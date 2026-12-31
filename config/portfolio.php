@@ -68,6 +68,10 @@ return [
                 ],
             ],
             [
+                'label' => ['en' => 'Now', 'id' => 'Sekarang'],
+                'value' => ['en' => 'PKL — field work practice, Grade 12', 'id' => 'PKL — praktik kerja lapangan, kelas 12'],
+            ],
+            [
                 'label' => ['en' => 'Graduating', 'id' => 'Lulus'],
                 'value' => ['en' => '2027', 'id' => '2027'],
             ],
@@ -91,16 +95,16 @@ return [
             'year' => '2024',
             'title' => ['en' => 'Started SMKN 1 Katapang', 'id' => 'Masuk SMKN 1 Katapang'],
             'text' => [
-                'en' => 'Software Engineering (RPL). HTML, CSS and PHP at the start; Git and GitHub from the first project.',
-                'id' => 'Rekayasa Perangkat Lunak (RPL). Mulai dari HTML, CSS, dan PHP; Git dan GitHub sejak proyek pertama.',
+                'en' => 'Software Engineering (RPL). HTML, CSS and PHP at the start; Git and GitHub from the first project, Kasku.',
+                'id' => 'Rekayasa Perangkat Lunak (RPL). Mulai dari HTML, CSS, dan PHP; Git dan GitHub sejak proyek pertama, Kasku.',
             ],
         ],
         [
             'year' => '2025',
             'title' => ['en' => 'Learning and exploring', 'id' => 'Belajar dan eksplorasi'],
             'text' => [
-                'en' => 'Learned Laravel, React and Tailwind CSS by building SimplePOS, MiniShop and Kafe Senja.',
-                'id' => 'Belajar Laravel, React, dan Tailwind CSS lewat SimplePOS, MiniShop, dan Kafe Senja.',
+                'en' => 'Learned React, Tailwind CSS and TypeScript by building MiniShop, Aetherbound and Omnichat-FE.',
+                'id' => 'Belajar React, Tailwind CSS, dan TypeScript lewat MiniShop, Aetherbound, dan Omnichat-FE.',
             ],
         ],
         [
@@ -112,11 +116,11 @@ return [
             ],
         ],
         [
-            'year' => '2027',
-            'title' => ['en' => 'Graduating', 'id' => 'Lulus'],
+            'year' => ['en' => 'Now', 'id' => 'Kini'],
+            'title' => ['en' => 'PKL — field work practice', 'id' => 'PKL — praktik kerja lapangan'],
             'text' => [
-                'en' => 'Graduating from SMKN 1 Katapang, ready for the next step.',
-                'id' => 'Lulus dari SMKN 1 Katapang, siap ke langkah berikutnya.',
+                'en' => 'Doing PKL in Grade 12 at SMKN 1 Katapang. Not graduated yet — graduating in 2027.',
+                'id' => 'Sedang PKL di kelas 12 SMKN 1 Katapang. Belum lulus — lulus 2027.',
             ],
         ],
     ],
@@ -210,15 +214,15 @@ return [
             ],
             'role' => ['en' => 'Solo — design and development', 'id' => 'Solo — desain dan pengembangan'],
             'link' => 'https://github.com/mokoi01/sabung',
-            'demo' => null,
+            'demo' => 'https://sabung-kendra.vercel.app/',
         ],
         [
             'id' => 'simplepos',
             'title' => 'SimplePOS',
             'cats' => ['web'],
             'stack' => ['Laravel', 'Blade', 'Tailwind CSS', 'MySQL'],
-            'year' => 2025,
-            'image' => 'images/projects/simplepos.png',
+            'year' => 2026,
+            'image' => 'images/projects/simplepos.jpg',
             'image_alt' => ['en' => 'SimplePOS dashboard screenshot', 'id' => 'Tangkapan layar dasbor SimplePOS'],
             'problem' => [
                 'en' => 'A shop needs products, stock, promos and daily sales records in one place instead of separate notes.',
@@ -238,6 +242,8 @@ return [
             'cats' => ['web'],
             'stack' => ['Laravel', 'Blade', 'Tailwind CSS', 'Sanctum'],
             'year' => 2026,
+            'image' => 'images/projects/kafe-senja.jpg',
+            'image_alt' => ['en' => 'Kafe Senja order screen screenshot', 'id' => 'Tangkapan layar layar pesanan Kafe Senja'],
             'problem' => [
                 'en' => 'A café takes orders and refills ingredients by hand, so stock is often out of date.',
                 'id' => 'Kafe menerima pesanan dan mencatat bahan secara manual, sehingga stok sering tidak sesuai.',
@@ -256,6 +262,8 @@ return [
             'cats' => ['web'],
             'stack' => ['React', 'Vite', 'Tailwind CSS', 'React Router'],
             'year' => 2025,
+            'image' => 'images/projects/minishop.jpg',
+            'image_alt' => ['en' => 'MiniShop product catalogue screenshot', 'id' => 'Tangkapan layar katalog produk MiniShop'],
             'problem' => [
                 'en' => 'Practice fetching product data from an API and turning it into a usable catalogue.',
                 'id' => 'Latihan mengambil data produk dari API dan mengubahnya menjadi katalog yang bisa dipakai.',
@@ -266,14 +274,36 @@ return [
             ],
             'role' => ['en' => 'Solo — school assignment', 'id' => 'Solo — tugas sekolah'],
             'link' => 'https://github.com/mokoi01/minishop',
-            'demo' => null,
+            'demo' => 'https://warung-kendra.vercel.app/',
+        ],
+        [
+            'id' => 'aetherbound',
+            'title' => 'Aetherbound',
+            'cats' => ['web'],
+            'stack' => ['TypeScript', 'Vite'],
+            'year' => 2025,
+            'image' => 'images/projects/aetherbound.jpg',
+            'image_alt' => ['en' => 'Aetherbound game screenshot', 'id' => 'Tangkapan layar game Aetherbound'],
+            'problem' => [
+                'en' => 'A way to learn how a game loop, physics and canvas rendering work together.',
+                'id' => 'Cara mempelajari bagaimana game loop, fisika, dan render canvas bekerja bersama.',
+            ],
+            'solution' => [
+                'en' => 'A browser platformer written in TypeScript with its own engine, levels and on-screen touch controls.',
+                'id' => 'Platformer browser dengan TypeScript, punya engine, level, dan kontrol sentuh di layar.',
+            ],
+            'role' => ['en' => 'Solo — experiment', 'id' => 'Solo — eksperimen'],
+            'link' => 'https://github.com/mokoi01/Aetherbound',
+            'demo' => 'https://aetherbound-kendra.vercel.app/',
         ],
         [
             'id' => 'kasku',
             'title' => 'Kasku',
             'cats' => ['web'],
             'stack' => ['JavaScript', 'PHP', 'MySQL'],
-            'year' => 2025,
+            'year' => 2024,
+            'image' => 'images/projects/kasku.jpg',
+            'image_alt' => ['en' => 'Kasku class cash dashboard screenshot', 'id' => 'Tangkapan layar dasbor kas kelas Kasku'],
             'problem' => [
                 'en' => 'Class cash was recorded on paper, so the balance was hard to check.',
                 'id' => 'Kas kelas dicatat di buku, sehingga saldonya sulit dicek.',
@@ -292,6 +322,8 @@ return [
             'cats' => ['web'],
             'stack' => ['Next.js', 'TypeScript'],
             'year' => 2025,
+            'image' => 'images/projects/omnichat.jpg',
+            'image_alt' => ['en' => 'Omnichat inbox screenshot', 'id' => 'Tangkapan layar inbox Omnichat'],
             'problem' => [
                 'en' => 'Questions from prospective students arrive from several channels and are easy to lose track of.',
                 'id' => 'Pertanyaan calon siswa masuk dari beberapa kanal dan mudah terlewat.',
@@ -304,62 +336,7 @@ return [
             'link' => 'https://github.com/mokoi01/Omnichat-FE',
             'demo' => null,
         ],
-        [
-            'id' => 'djapang',
-            'title' => 'Djapang',
-            'cats' => ['web'],
-            'stack' => ['Laravel', 'Blade', 'MySQL'],
-            'year' => 2025,
-            'problem' => [
-                'en' => 'A school assignment to build a Laravel web app from scratch.',
-                'id' => 'Tugas sekolah untuk membangun aplikasi web Laravel dari nol.',
-            ],
-            'solution' => [
-                'en' => 'A Laravel project covering routing, Blade views, controllers and MySQL for a PKK assignment.',
-                'id' => 'Proyek Laravel yang mencakup routing, view Blade, controller, dan MySQL untuk tugas PKK.',
-            ],
-            'role' => ['en' => 'Solo — PKK assignment', 'id' => 'Solo — tugas PKK'],
-            'link' => 'https://github.com/mokoi01/Djapang',
-            'demo' => null,
-        ],
-        [
-            'id' => 'jadwal-pelajaran',
-            'title' => 'Jadwal Pelajaran',
-            'cats' => ['web'],
-            'stack' => ['Laravel', 'React'],
-            'year' => 2026,
-            'problem' => [
-                'en' => 'A school timetable is printed once and is hard to change when lessons move.',
-                'id' => 'Jadwal pelajaran dicetak sekali dan sulit diubah saat jam pelajaran bergeser.',
-            ],
-            'solution' => [
-                'en' => 'A Laravel API with a React front-end for viewing and editing class timetables — still in progress, so no repository yet.',
-                'id' => 'API Laravel dengan front-end React untuk melihat dan menyunting jadwal kelas — masih dikerjakan, repositori belum tersedia.',
-            ],
-            'role' => ['en' => 'Solo — in progress', 'id' => 'Solo — masih dikerjakan'],
-            'link' => null,
-            'demo' => null,
-        ],
-        [
-            'id' => 'game',
-            'title' => 'Game',
-            'cats' => ['web'],
-            'stack' => ['TypeScript', 'Vite'],
-            'year' => 2025,
-            'problem' => [
-                'en' => 'A way to learn how a game loop, physics and canvas rendering work together.',
-                'id' => 'Cara mempelajari bagaimana game loop, fisika, dan render canvas bekerja bersama.',
-            ],
-            'solution' => [
-                'en' => 'A small browser game written in TypeScript with its own engine, levels and on-screen touch controls.',
-                'id' => 'Game browser kecil dengan TypeScript, punya engine, level, dan kontrol sentuh di layar.',
-            ],
-            'role' => ['en' => 'Solo — experiment', 'id' => 'Solo — eksperimen'],
-            'link' => 'https://github.com/mokoi01/game',
-            'demo' => null,
-        ],
     ],
-
     /*
     | Certificates & programmes. Shown as covers only; `link` opens the
     | public verification page on dicoding.com when available.

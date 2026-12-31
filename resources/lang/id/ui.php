@@ -63,8 +63,6 @@ return [
         'stack' => 'Teknologi',
         'demo' => 'Demo',
         'github' => 'GitHub',
-        'demo_soon' => 'Demo segera',
-        'repo_soon' => 'Repo segera',
         'verify' => 'Verifikasi',
         'see_all' => 'Lihat semua',
         'show_less' => 'Tampilkan lebih sedikit',

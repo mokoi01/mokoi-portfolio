@@ -1,12 +1,12 @@
 # Mokoi Portfolio
 
-Portfolio website of **Kaka Kendra Nugraha (mokoi)** — Junior Full-Stack Developer and Software Engineering (RPL) student at SMKN 1 Katapang, graduating 2027.
+Portfolio website of **Kaka Kendra Nugraha (mokoi)** — Junior Full-Stack Developer and Software Engineering (RPL) student at SMKN 1 Katapang, currently doing PKL and graduating in 2027.
 
 Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** through Vite. The site is a single, light, information-first page:
 
 1. **Home** — greeting, name, role, photo, Download CV + Contact me
-2. **About** — profile, facts, then two sub-blocks: **Skills** (tech stack with logos, each linking to its official docs) and **Journey** (four SMK milestones, 2024–2027, earlier schools in one footnote)
-3. **Projects** — one tab for the 9 web projects and one for the 10 certificates
+2. **About** — profile, facts, then two sub-blocks: **Skills** (tech stack with logos, each linking to its official docs) and **Journey** (four milestones, 2024 to PKL now, earlier schools in one footnote)
+3. **Projects** — one tab for the 7 web projects and one for the 10 certificates
 4. **Contact** — direct email/GitHub plus a validated, rate-limited message form
 
 The navbar has four centred links: Home, About, Projects, Contact.
@@ -17,7 +17,7 @@ The navbar has four centred links: Home, About, Projects, Contact.
 - One typeface: **Plus Jakarta Sans**, self-hosted (variable, latin + latin-ext) in `public/fonts/`
 - Scroll reveal that respects `prefers-reduced-motion`
 - English / Indonesian switcher (keeps the current section)
-- **Projects**: the *Web* tab is default. Each project shows a screenshot or a monogram tile, then Problem, Solution, Role, Stack, a demo button and a GitHub link. Nine projects — SaBung, SimplePOS, Kafe Senja, MiniShop, Kasku, Omnichat-FE, Djapang, Jadwal Pelajaran, Game — of which two have screenshots and all but one have a repository.
+- **Projects**: the *Web* tab is default. Each project shows a screenshot, then Problem, Solution, Role, Stack, and links — a Demo button only when a live URL exists, plus its GitHub repository. Seven projects: SaBung, MiniShop and Aetherbound (live demos), SimplePOS, Kafe Senja, Kasku and Omnichat-FE (GitHub only).
 - **Certificates**: cover image only (no PDF downloads), max 4 shown at once with a *See all* button, plus a *Verify* link where the issuer provides one
 - Download CV: serves your own PDF from `public/cv/kaka-kendra-nugraha-cv.pdf` when present, otherwise generates a PDF CV from `config/portfolio.php`
 - **Tech stack**: every card is a link to the official documentation or home page (MDN for HTML/CSS, php.net, Laravel docs for Blade, react.dev, MySQL docs, git-scm, docs.github.com, Figma help).
@@ -27,8 +27,7 @@ The navbar has four centred links: Home, About, Projects, Contact.
 
 Everything shown on the page comes from **`config/portfolio.php`**: `profile` (including `about`, `facts`, `previous_schools`), `journey` (4 steps), `stack` (logos in `public/images/logos/`), `projects` (with `problem`, `solution`, `role`, `stack`, `link`, `demo`, `image`), `certificates` (covers in `public/certificates/covers/`) and `contact`. UI labels are in `resources/lang/en/ui.php` and `resources/lang/id/ui.php`.
 
-- A project with `demo => null` renders a disabled *Demo soon* button, and one with `link => null` renders *Repo soon* — nothing invents a URL.
-- A project with `image => null` renders a coloured monogram tile instead of an image.
+- A project with `demo => null` renders no Demo button (GitHub still shows); one with `link => null` renders no GitHub button.
 - To use your own CV, put it at `public/cv/kaka-kendra-nugraha-cv.pdf`.
 
 ## Running locally

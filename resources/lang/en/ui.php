@@ -63,8 +63,6 @@ return [
         'stack' => 'Stack',
         'demo' => 'Demo',
         'github' => 'GitHub',
-        'demo_soon' => 'Demo soon',
-        'repo_soon' => 'Repo soon',
         'verify' => 'Verify',
         'see_all' => 'See all',
         'show_less' => 'Show less',

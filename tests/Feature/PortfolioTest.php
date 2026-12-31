@@ -170,9 +170,11 @@ class PortfolioTest extends TestCase
         $this->assertStringNotContainsString('lifetime-years', $en);
 
         // Journey is focused on SMK, earlier schools are one footnote.
-        foreach (['2024', '2025', '2026', '2027', 'SMKN 1 Katapang', 'Graduating'] as $needle) {
+        foreach (['2024', '2025', '2026', 'Now', 'SMKN 1 Katapang', 'PKL'] as $needle) {
             $this->assertStringContainsString($needle, $en);
         }
+        $this->assertStringContainsString('Not graduated yet', $en);
+        $this->assertStringNotContainsString('Graduating from SMKN 1 Katapang', $en);
         $this->assertStringContainsString('Before SMK', $en);
         $this->assertSame(1, substr_count($en, 'TK Darussalam'));
 
@@ -180,6 +182,8 @@ class PortfolioTest extends TestCase
         $idResponse->assertSee('Tentang');
         $idResponse->assertSee('Tech stack &amp; tools', false);
         $idResponse->assertSee('Perjalanan sejauh ini.');
+        $idResponse->assertSee('PKL — praktik kerja lapangan');
+        $idResponse->assertSee('Belum lulus');
         $idResponse->assertSee('Halo, saya');
         $idResponse->assertSee('Yang sudah saya bangun.');
         $idResponse->assertSee('Junior Full-Stack Developer');
@@ -225,52 +229,70 @@ class PortfolioTest extends TestCase
         $response = $this->get('/')->assertOk();
 
         foreach ([
-            'SaBung', 'SimplePOS', 'Kafe Senja', 'MiniShop', 'Kasku',
-            'Omnichat-FE', 'Djapang', 'Jadwal Pelajaran', 'Game',
+            'SaBung', 'SimplePOS', 'Kafe Senja', 'MiniShop', 'Aetherbound', 'Kasku', 'Omnichat-FE',
         ] as $title) {
             $response->assertSee($title);
         }
 
         $html = $response->getContent();
-        $this->assertSame(9, substr_count($html, 'class="project reveal"'));
-        $this->assertSame(9, substr_count($html, 'class="project-label">Problem<'));
-        $this->assertSame(9, substr_count($html, 'class="project-label">Solution<'));
+        $this->assertSame(7, substr_count($html, 'class="project reveal"'));
+        $this->assertSame(7, substr_count($html, 'class="project-label">Problem<'));
+        $this->assertSame(7, substr_count($html, 'class="project-label">Solution<'));
         $this->assertStringContainsString('Problem', $html);
         $this->assertStringContainsString('Solution', $html);
         $this->assertStringContainsString('>Role<', $html);
         $this->assertStringContainsString('>Stack<', $html);
 
-        // Demo is prepared but never invented: 9 demo slots + 1 repo slot are pending.
-        $this->assertSame(10, substr_count($html, 'btn-pending'));
-        $this->assertSame(9, substr_count($html, '>Demo soon<'));
-        $this->assertSame(1, substr_count($html, '>Repo soon<'));
-        $this->assertSame(0, substr_count($html, 'https://demo'));
-        $response->assertSee('Demo soon');
-        $response->assertSee('Repo soon');
+        // No "coming soon" placeholders any more: every project has its own demo
+        // and/or repository, and only projects without a live URL omit the Demo button.
+        $this->assertSame(0, substr_count($html, 'btn-pending'));
+        $this->assertStringNotContainsString('Demo soon', $html);
+        $this->assertStringNotContainsString('Repo soon', $html);
 
-        // Real repositories are linked, the unfinished project is not.
+        // Live demos for the projects that have a domain.
+        foreach ([
+            'https://sabung-kendra.vercel.app/',
+            'https://warung-kendra.vercel.app/',
+            'https://aetherbound-kendra.vercel.app/',
+        ] as $url) {
+            $response->assertSee('href="'.$url.'"', false);
+        }
+        $this->assertSame(3, substr_count($html, '>Demo ↗<'));
+
+        // Real repositories are linked on every project.
         foreach ([
             'https://github.com/mokoi01/sabung',
             'https://github.com/mokoi01/SimplePOS',
             'https://github.com/mokoi01/Kafe-UKK',
             'https://github.com/mokoi01/minishop',
+            'https://github.com/mokoi01/Aetherbound',
+            'https://github.com/mokoi01/Kasku',
+            'https://github.com/mokoi01/Omnichat-FE',
         ] as $url) {
             $response->assertSee($url, false);
         }
-        $this->assertSame(8, substr_count($html, 'GitHub ↗'));
+        $this->assertSame(7, substr_count($html, 'GitHub ↗'));
 
         // Honest roles from the repositories.
         $response->assertSee('Team of two (mokoi01 &amp; kkrifqi)', false);
         $response->assertSee('Solo — design and development');
         $response->assertSee('Front-end — built with v0');
 
-        // Screenshots that exist are used, the rest get a monogram tile.
-        $response->assertSee('images/projects/sabung.jpg');
-        $response->assertSee('images/projects/simplepos.png');
-        $this->assertSame(2, substr_count($html, 'class="project-visual"'));
-        $this->assertSame(7, preg_match_all('/class="project-visual tone-/', $html));
-        $this->assertSame(7, substr_count($html, 'class="project-monogram"'));
-        $this->assertSame(7, substr_count($html, 'Preview not available yet'));
+        // Every project now has a real screenshot — no monogram fallback left.
+        foreach ([
+            'sabung', 'simplepos', 'kafe-senja', 'minishop', 'aetherbound', 'kasku', 'omnichat',
+        ] as $shot) {
+            $response->assertSee('images/projects/'.$shot.'.jpg');
+            $this->assertFileExists(public_path('images/projects/'.$shot.'.jpg'));
+        }
+        $this->assertSame(7, substr_count($html, 'class="project-visual"'));
+        $this->assertSame(0, preg_match_all('/class="project-visual tone-/', $html));
+        $this->assertSame(0, substr_count($html, 'class="project-monogram"'));
+        $this->assertStringNotContainsString('Preview not available yet', $html);
+
+        // Projects that are not built yet are not listed.
+        $response->assertDontSee('Djapang');
+        $response->assertDontSee('Jadwal Pelajaran');
 
         // Old placeholders are gone.
         $response->assertDontSee('KatapangChannel');
