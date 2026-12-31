@@ -8,8 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ __('ui.meta.title') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-mk-ink.png') }}">
-    <link rel="preload" href="{{ asset('fonts/inter-tight-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/instrument-serif-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -18,8 +17,8 @@
 
     <header class="site-header" data-site-header>
         <div class="wrap header-bar">
-            <a class="brand" href="{{ route('home') }}#home" aria-label="{{ __('ui.header.brand_aria') }}">
-                <img class="brand-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="34" height="34">
+            <a class="brand" href="#home" aria-label="{{ __('ui.header.brand_aria') }}">
+                <img class="brand-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="32" height="32">
                 <span class="brand-text">mokoi</span>
                 <span class="brand-meta">/ {{ __('ui.header.role') }}</span>
             </a>
@@ -27,6 +26,8 @@
             <nav class="primary-nav" aria-label="{{ __('ui.nav.label') }}">
                 <a href="#home" data-nav-link>{{ __('ui.nav.home') }}</a>
                 <a href="#about" data-nav-link>{{ __('ui.nav.about') }}</a>
+                <a href="#skills" data-nav-link>{{ __('ui.nav.skills') }}</a>
+                <a href="#journey" data-nav-link>{{ __('ui.nav.journey') }}</a>
                 <a href="#projects" data-nav-link>{{ __('ui.nav.projects') }}</a>
                 <a href="#contact" data-nav-link>{{ __('ui.nav.contact') }}</a>
             </nav>
@@ -65,7 +66,7 @@
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <div class="footer-id">
-                <img class="footer-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="26" height="26">
+                <img class="footer-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="28" height="28">
                 <div>
                     <p class="footer-name">{{ $p['profile']['name'] }}</p>
                     <p class="footer-meta">{{ $p['profile']['role'] }} &middot; {{ $p['profile']['location'] }}</p>
@@ -73,10 +74,12 @@
             </div>
             <div class="footer-links">
                 <a href="mailto:{{ $p['contact']['email'] }}">{{ $p['contact']['email'] }}</a>
-                <a href="{{ $p['contact']['github'] }}" target="_blank" rel="noopener noreferrer">{{ $p['contact']['github_label'] }}</a>
+                <a href="{{ $p['contact']['github'] }}" target="_blank" rel="noopener noreferrer">{{ $p['contact']['github_label'] }} ↗</a>
             </div>
-            <p class="footer-copy">{{ __('ui.footer.rights', ['year' => date('Y')]) }}</p>
-            <a class="footer-top" href="#home">{{ __('ui.common.back_to_top') }} ↑</a>
+            <div class="footer-bottom">
+                <p class="footer-copy">{{ __('ui.footer.rights', ['year' => date('Y')]) }} &middot; {{ __('ui.footer.built') }}</p>
+                <a class="footer-top" href="#home">{{ __('ui.common.back_to_top') }} ↑</a>
+            </div>
         </div>
     </footer>
 </body>
