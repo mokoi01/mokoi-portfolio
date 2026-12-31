@@ -20,26 +20,30 @@ class PortfolioTest extends TestCase
         ], $overrides);
     }
 
-    public function test_home_page_renders_the_four_main_parts_in_english(): void
+    public function test_home_page_renders_all_sections_and_navigation(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
         $response->assertSee('lang="en"', false);
         $response->assertSee('Kaka Kendra Nugraha');
-        $response->assertSee('Junior Programmer');
-        $response->assertSee('<span class="hero-name-line">Nugraha</span>', false);
-        $response->assertDontSee('hero-name-italic', false);
-        $response->assertDontSee('No. 01');
 
         foreach (['home', 'about', 'skills', 'journey', 'projects', 'contact'] as $section) {
             $response->assertSee('id="'.$section.'"', false);
         }
 
-        // Hero buttons: Download CV + Contact me (link to #contact).
+        // The navbar links every section in the primary nav and the mobile menu.
+        $html = $response->getContent();
+        $nav = substr($html, strpos($html, '<nav class="primary-nav"'), strpos($html, '</nav>', strpos($html, '<nav class="primary-nav"')) - strpos($html, '<nav class="primary-nav"'));
+        foreach (['home', 'about', 'skills', 'journey', 'projects', 'contact'] as $section) {
+            $this->assertStringContainsString('href="#'.$section.'"', $nav);
+        }
+
+        // Hero buttons stay: Download CV + Contact me.
         $response->assertSee(route('cv.download'), false);
         $response->assertSee('href="#contact"', false);
         $response->assertSee('Contact me');
+        $response->assertSee('Download CV');
     }
 
     public function test_home_page_has_no_games_or_old_theme_leftovers(): void
@@ -49,11 +53,59 @@ class PortfolioTest extends TestCase
         $this->assertStringNotContainsString('data-module', $html);
         $this->assertStringNotContainsString('data-skip-btn', $html);
         $this->assertStringNotContainsString('minigame', strtolower($html));
-        $this->assertStringNotContainsString('data-achievements', $html);
-        $this->assertStringNotContainsString('data-sound-toggle', $html);
         $this->assertStringNotContainsString('<canvas', $html);
         $this->assertStringNotContainsString('id="lab"', $html);
         $this->assertStringNotContainsString('id="interests"', $html);
+
+        // Old fonts and hero caption are gone.
+        $this->assertStringNotContainsString('Instrument Serif', $html);
+        $this->assertStringNotContainsString('JetBrains Mono', $html);
+        $this->assertStringNotContainsString('Inter Tight', $html);
+        $this->assertStringNotContainsString('SEJAK 2011', $html);
+        $this->assertStringNotContainsString('SINCE 2011', $html);
+        $this->assertStringNotContainsString('images/kenn.jpg', $html);
+    }
+
+    public function test_one_font_family_and_self_hosted_assets(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+        $html = $this->get('/')->assertOk()->getContent();
+
+        // A single @font-face family, Plus Jakarta Sans, self-hosted.
+        $this->assertSame(2, substr_count($css, '@font-face'));
+        $this->assertStringContainsString("font-family: 'Plus Jakarta Sans'", $css);
+        $this->assertStringNotContainsString('Instrument Serif', $css);
+        $this->assertStringNotContainsString('JetBrains Mono', $css);
+        $this->assertStringNotContainsString('Inter Tight', $css);
+        $this->assertStringNotContainsString('fonts.googleapis.com', $html);
+
+        $this->assertStringContainsString('--font-sans: \'Plus Jakarta Sans\'', $css);
+        $this->assertStringContainsString('--fs-hero: clamp(2.5rem, 5vw, 4.25rem)', $css);
+        $this->assertStringContainsString('--fw-black: 800', $css);
+        $this->assertFileExists(public_path('fonts/plus-jakarta-sans-latin.woff2'));
+        $this->assertFileExists(public_path('fonts/plus-jakarta-sans-latin-ext.woff2'));
+        $this->assertStringContainsString('fonts/plus-jakarta-sans-latin.woff2', $html);
+    }
+
+    public function test_hero_has_greeting_accent_surname_role_and_photo(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        $response->assertSee('hero-greeting', false);
+        $response->assertSee('Hello, I’m');
+        $response->assertSee('<span class="hero-name-line">Kaka Kendra</span>', false);
+        $response->assertSee('<span class="hero-name-line hero-name-accent">Nugraha</span>', false);
+        $response->assertSee('hero-role', false);
+        $response->assertSee('Junior Full-Stack Developer');
+        $response->assertSee('images/kenn.png');
+        $response->assertSee('alt="Portrait of Kaka Kendra Nugraha"', false);
+        $this->assertFileExists(public_path('images/kenn.png'));
+
+        $css = file_get_contents(resource_path('css/app.css'));
+        $this->assertStringContainsString('grid-template-columns: minmax(0, 55fr) minmax(0, 45fr)', $css);
+        $this->assertStringContainsString('aspect-ratio: 4 / 5', $css);
+        $this->assertStringContainsString('line-height: var(--lh-tight)', $css);
+        $this->assertStringContainsString('--lh-tight: 1.1', $css);
     }
 
     public function test_home_page_shows_real_contact_details_logo_and_photo(): void
@@ -63,13 +115,40 @@ class PortfolioTest extends TestCase
         $response->assertSee('kenzoferdinan1@gmail.com');
         $response->assertSee('mailto:kenzoferdinan1@gmail.com', false);
         $response->assertSee('https://github.com/mokoi01', false);
-        $response->assertSee('images/kenn.jpg');
         $response->assertSee('images/logo-mk-ink.png');
         $response->assertDontSee('TODO@example.com');
         $response->assertDontSee('github.com/TODO');
+    }
 
-        $this->assertFileExists(public_path('images/kenn.jpg'));
-        $this->assertFileExists(public_path('images/logo-mk-ink.png'));
+    public function test_copy_is_trimmed_and_confident(): void
+    {
+        $en = $this->get('/')->assertOk()->getContent();
+        $id = $this->withSession(['locale' => 'id'])->get('/')->assertOk()->getContent();
+
+        // "masih belajar" / "still learning" repetition is gone.
+        $this->assertStringNotContainsString('masih belajar', strtolower($id));
+        $this->assertStringNotContainsString('still learning', strtolower($en));
+        $this->assertStringNotContainsString('Masih belajar, satu proyek', $id);
+
+        // The old four-school timeline is replaced by a short SMK timeline.
+        $this->assertStringNotContainsString('Dari TK sampai kelas 12', $id);
+        $this->assertStringNotContainsString('From kindergarten to Grade 12', $en);
+        $this->assertStringNotContainsString('lifetime-years', $en);
+
+        // Journey is focused on SMK, earlier schools are one footnote.
+        foreach (['2024', '2025', '2026', '2027', 'SMKN 1 Katapang', 'Graduating'] as $needle) {
+            $this->assertStringContainsString($needle, $en);
+        }
+        $this->assertStringContainsString('Before SMK', $en);
+        $this->assertSame(1, substr_count($en, 'TK Darussalam'));
+
+        $idResponse = $this->withSession(['locale' => 'id'])->get('/')->assertOk();
+        $idResponse->assertSee('Tentang');
+        $idResponse->assertSee('Tech stack &amp; tools', false);
+        $idResponse->assertSee('Empat tahun di SMK.');
+        $idResponse->assertSee('Halo, saya');
+        $idResponse->assertSee('Yang sudah saya bangun.');
+        $idResponse->assertSee('Junior Full-Stack Developer');
     }
 
     public function test_tech_stack_is_listed_with_logos(): void
@@ -86,93 +165,110 @@ class PortfolioTest extends TestCase
         }
     }
 
-    public function test_journey_is_a_lifetime_line_of_schools(): void
+    public function test_projects_show_problem_solution_role_stack_and_buttons(): void
     {
         $response = $this->get('/')->assertOk();
-
-        $response->assertSee('class="lifetime"', false);
 
         foreach ([
-            'TK Darussalam',
-            'SDN Cangkuang 02',
-            'MTs Nurul Iman',
-            'SMKN 1 Katapang',
-            'Software Engineering (RPL)',
-            'Grade 12 · graduating 2027',
-        ] as $entry) {
-            $response->assertSee($entry);
+            'SaBung', 'SimplePOS', 'Kafe Senja', 'MiniShop', 'Kasku',
+            'Omnichat-FE', 'Djapang', 'Jadwal Pelajaran', 'Game',
+        ] as $title) {
+            $response->assertSee($title);
         }
 
-        // Years are computed in config, so the four stages stay in order.
         $html = $response->getContent();
-        $positions = array_map(fn ($school) => strpos($html, 'lifetime-name">'.$school), [
-            'TK Darussalam', 'SDN Cangkuang 02', 'MTs Nurul Iman', 'SMKN 1 Katapang',
-        ]);
-        $sorted = $positions;
-        sort($sorted);
-        $this->assertSame($sorted, $positions);
-        $this->assertNotContains(false, $positions);
+        $this->assertSame(9, substr_count($html, 'class="project reveal"'));
+        $this->assertSame(9, substr_count($html, 'class="project-label">Problem<'));
+        $this->assertSame(9, substr_count($html, 'class="project-label">Solution<'));
+        $this->assertStringContainsString('Problem', $html);
+        $this->assertStringContainsString('Solution', $html);
+        $this->assertStringContainsString('>Role<', $html);
+        $this->assertStringContainsString('>Stack<', $html);
 
-        foreach (['2011', '2013', '2019', '2024', '2027'] as $year) {
-            $response->assertSee($year);
+        // Demo is prepared but never invented: 9 demo slots + 1 repo slot are pending.
+        $this->assertSame(10, substr_count($html, 'btn-pending'));
+        $this->assertSame(9, substr_count($html, '>Demo soon<'));
+        $this->assertSame(1, substr_count($html, '>Repo soon<'));
+        $this->assertSame(0, substr_count($html, 'https://demo'));
+        $response->assertSee('Demo soon');
+        $response->assertSee('Repo soon');
+
+        // Real repositories are linked, the unfinished project is not.
+        foreach ([
+            'https://github.com/mokoi01/sabung',
+            'https://github.com/mokoi01/SimplePOS',
+            'https://github.com/mokoi01/Kafe-UKK',
+            'https://github.com/mokoi01/minishop',
+        ] as $url) {
+            $response->assertSee($url, false);
         }
+        $this->assertSame(8, substr_count($html, 'GitHub ↗'));
+
+        // Honest roles from the repositories.
+        $response->assertSee('Team of two (mokoi01 &amp; kkrifqi)', false);
+        $response->assertSee('Solo — design and development');
+        $response->assertSee('Front-end — built with v0');
+
+        // Screenshots that exist are used, the rest get a monogram tile.
+        $response->assertSee('images/projects/sabung.jpg');
+        $response->assertSee('images/projects/simplepos.png');
+        $this->assertSame(2, substr_count($html, 'class="project-visual"'));
+        $this->assertSame(7, preg_match_all('/class="project-visual tone-/', $html));
+        $this->assertSame(7, substr_count($html, 'class="project-monogram"'));
+        $this->assertSame(7, substr_count($html, 'Preview not available yet'));
+
+        // Old placeholders are gone.
+        $response->assertDontSee('KatapangChannel');
+        $response->assertDontSee('Cek Kodam');
+        $response->assertDontSee('Portofolio showcase');
     }
 
-    public function test_projects_have_only_two_filters(): void
+    public function test_web_tab_is_the_default_and_certificates_are_capped(): void
     {
+        $html = $this->get('/')->assertOk()->getContent();
+
         $response = $this->get('/')->assertOk();
-        $html = $response->getContent();
+        $response->assertSee('role="tablist"', false);
+        $response->assertSee('data-tab="web"', false);
+        $response->assertSee('data-tab="certificates"', false);
 
-        foreach (['web', 'certificates'] as $key) {
-            $response->assertSee('data-filter="'.$key.'"', false);
-        }
+        // Web tab is selected by default; certificates panel starts hidden.
+        $this->assertMatchesRegularExpression('/id="tab-web"[^>]*aria-selected="true"/s', $html);
+        $this->assertMatchesRegularExpression('/id="panel-web"[^>]*role="tabpanel"/s', $html);
+        $this->assertStringNotContainsString('id="panel-web" role="tabpanel" aria-labelledby="tab-web" data-panel="web" hidden', $html);
+        $this->assertMatchesRegularExpression('/id="panel-certificates"[^>]*hidden/s', $html);
 
-        // Exactly two toggles: Web and Certificates.
-        $this->assertSame(2, substr_count($html, 'data-filter='));
-        $this->assertStringNotContainsString('data-filter="all"', $html);
-        $response->assertDontSee('data-filter="website"', false);
-        $response->assertSee('class="showcase-toggle reveal"', false);
-        $response->assertSee('role="group"', false);
-        $response->assertSee('aria-pressed="true"', false);
-        $this->assertSame(9, substr_count($html, 'data-cats="web"'));
-        $this->assertSame(9, substr_count($html, 'class="showcase-card reveal"'));
+        // Only two tabs, with counts.
+        $this->assertSame(2, substr_count($html, 'data-tab='));
+        $response->assertSee('Web <span class="tab-count"', false);
+        $response->assertSee('Certificates <span class="tab-count"', false);
+
+        // Certificates: 10 rendered, first 4 visible, the rest hidden behind "See all".
+        $this->assertSame(10, substr_count($html, 'class="cert-card reveal"'));
+        $this->assertSame(4, substr_count($html, 'data-extra="false"'));
+        $this->assertSame(6, substr_count($html, 'data-extra="true"'));
+        $this->assertStringContainsString('data-certs-toggle', $html);
+        $response->assertSee('See all (10)');
+        $response->assertSee('Show less');
     }
 
-    public function test_showcase_cards_show_screenshots_and_certificate_covers(): void
+    public function test_certificates_are_cover_only_with_verification_links(): void
     {
-        $response = $this->get('/')->assertOk();
+        $html = $this->get('/')->assertOk()->getContent();
 
-        // Project screenshots that exist on disk are rendered.
-        foreach (['images/projects/sabung.jpg', 'images/projects/simplepos.png'] as $image) {
-            $response->assertSee($image, false);
-            $this->assertFileExists(public_path($image));
-        }
-
-        // Certificates have a cover image, a PDF and (mostly) a verify link.
-        $html = $response->getContent();
-        $this->assertSame(10, substr_count($html, 'certificates/covers/'));
-        $this->assertSame(10, preg_match_all('~certificates/[a-z0-9-]+\.pdf~', $html));
+        // Covers only — PDFs are no longer linked from the page.
+        $this->assertStringNotContainsString('.pdf', $html);
+        $this->assertSame(10, substr_count($html, 'class="cert-cover"'));
+        $this->assertSame(10, substr_count($html, 'certificate cover"'));
 
         foreach ([
-            'certificates/covers/react.png',
             'certificates/covers/coding-camp.png',
-            'certificates/react.pdf',
-        ] as $file) {
-            $response->assertSee($file, false);
-            $this->assertFileExists(public_path($file));
+            'certificates/covers/react.png',
+            'certificates/covers/back-end-js.png',
+        ] as $cover) {
+            $this->assertStringContainsString($cover, $html);
+            $this->assertFileExists(public_path($cover));
         }
-
-        // Projects without a screenshot fall back to a monogram, not a broken image.
-        $response->assertSee('class="showcase-monogram"', false);
-        $response->assertDontSee('images/projects/kafe', false);
-    }
-
-    public function test_certificates_live_inside_the_showcase(): void
-    {
-        $response = $this->get('/')->assertOk();
-
-        $response->assertSee('data-filter="certificates"', false);
-        $response->assertSee('data-certificate-list', false);
 
         foreach ([
             'Coding Camp 2026 powered by DBS Foundation',
@@ -185,59 +281,16 @@ class PortfolioTest extends TestCase
             'Belajar Dasar Cloud dan Gen AI di AWS',
             'Pengenalan ke Logika Pemrograman (Programming Logic 101)',
             'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
-        ] as $entry) {
-            $response->assertSee($entry);
-        }
-
-        $this->assertSame(10, substr_count($response->getContent(), 'class="showcase-card showcase-cert reveal'));
-        $response->assertSee('https://www.dicoding.com/certificates/NVP7NOVWVZR0', false);
-    }
-
-    public function test_projects_list_the_new_websites_with_learn_more(): void
-    {
-        $response = $this->get('/')->assertOk();
-
-        foreach ([
-            'MiniShop',
-            'Kafe Senja',
-            'SimplePOS',
-            'SaBung',
-            'Djapang',
-            'Omnichat-FE',
-            'Kasku',
-            'Game',
-            'Jadwal Pelajaran',
         ] as $title) {
-            $response->assertSee($title);
+            $this->assertStringContainsString($title, $html);
         }
 
-        $this->assertSame(9, substr_count($response->getContent(), '<details class="showcase-more">'));
-        $response->assertSee('Learn more');
-        $response->assertSee('Link not available yet');
+        $response = $this->get('/')->assertOk();
+        $response->assertSee('https://www.dicoding.com/certificates/NVP7NOVWVZR0', false);
+        $response->assertSee('Verify');
 
-        // Real repositories are linked, the unfinished one is not.
-        $response->assertSee('https://github.com/mokoi01/sabung', false);
-        $response->assertSee('https://github.com/mokoi01/Kafe-UKK', false);
-        $response->assertSee('https://github.com/mokoi01/SimplePOS', false);
-
-        // Old placeholder projects are gone.
-        $response->assertDontSee('KatapangChannel');
-        $response->assertDontSee('Cek Kodam');
-        $response->assertDontSee('Kedai Kopi Senja');
-        $response->assertDontSee('E-commerce React');
-    }
-    public function test_home_page_renders_indonesian_translation(): void
-    {
-        $response = $this->withSession(['locale' => 'id'])->get('/');
-
-        $response->assertOk();
-        $response->assertSee('lang="id"', false);
-        $response->assertSee('Tentang saya');
-        $response->assertSee('Keahlian &amp; tools', false);
-        $response->assertSee('Dari TK sampai kelas 12');
-        $response->assertSee('Portofolio showcase');
-        $response->assertSee('Hubungi saya');
-        $response->assertSee('Kaka Kendra Nugraha');
+        // No "Open certificate" PDF button anymore.
+        $response->assertDontSee('Open certificate');
     }
 
     public function test_locale_switch_stores_locale_and_keeps_fragment(): void
@@ -323,6 +376,28 @@ class PortfolioTest extends TestCase
         $this->assertSame('rina@example.com', $message->email);
         $this->assertSame('Hello from the test suite', $message->subject);
         $this->assertNotNull($message->ip_address);
+    }
+
+    public function test_contact_form_shows_success_and_error_states(): void
+    {
+        // Success state message.
+        $this->followingRedirects()->from('/')->post(route('contact.store'), $this->validPayload())
+            ->assertOk()
+            ->assertSee('class="form-success"', false)
+            ->assertSee('Thanks. Your message has been saved.');
+
+        // Error state message.
+        $this->followingRedirects()->from('/')->post(route('contact.store'), $this->validPayload([
+            'email' => 'not-an-email',
+        ]))->assertOk()
+            ->assertSee('class="form-errors"', false)
+            ->assertSee('Please fix the following:')
+            ->assertSee('Please enter a valid email address.');
+
+        // Localized versions too.
+        $this->withSession(['locale' => 'id'])->followingRedirects()->from('/')->post(route('contact.store'), $this->validPayload())
+            ->assertOk()
+            ->assertSee('Terima kasih. Pesan Anda telah tersimpan.');
     }
 
     public function test_contact_form_rejects_honeypot_submissions(): void
