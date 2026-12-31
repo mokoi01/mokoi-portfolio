@@ -561,7 +561,8 @@ ol {
 
 .hero-figure {
     justify-self: end;
-    width: min(400px, 100%);
+    /* Cap at the photo's natural width (354px) so it never upscales. */
+    width: min(360px, 100%);
 }
 
 .hero-figure-frame {
