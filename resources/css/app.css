@@ -6,13 +6,15 @@
 :root {
     --bg: #ffffff;
     --tint: #f4f9fc;
-    --tint-2: #e9f4fa;
     --border: #dce8ef;
     --border-strong: #b9d3e0;
     --text: #00171f;
     --text-muted: #44575f;
     --text-faint: #5f737c;
     --accent: #00a7e1;
+    /* Solid fill for buttons/surfaces that carry white text (4.9:1 with white). */
+    --accent-fill: #0079a6;
+    --accent-fill-hover: #005b7d;
     --accent-dark: #0079a6;
     --accent-deep: #005b7d;
     --accent-soft: #e4f5fc;
@@ -46,7 +48,7 @@ html {
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
@@ -98,11 +100,11 @@ ul, ol {
 
 ::selection {
     background: var(--accent);
-    color: var(--on-accent);
+    color: var(--text);
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-dark);
     outline-offset: 2px;
     border-radius: 4px;
 }
@@ -129,7 +131,7 @@ ul, ol {
     left: 16px;
     top: -60px;
     padding: 10px 16px;
-    background: var(--accent-dark);
+    background: var(--accent-fill);
     color: var(--on-accent);
     border-radius: var(--radius);
     z-index: 50;
@@ -169,6 +171,7 @@ ul, ol {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-height: 44px;
     color: var(--text);
     font-weight: 700;
     font-size: 17px;
@@ -217,10 +220,15 @@ ul, ol {
 }
 
 .lang-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     font-size: 14px;
     font-weight: 600;
     color: var(--text-muted);
-    padding: 8px 12px;
+    padding: 8px 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     transition: border-color 150ms ease, color 150ms ease;
@@ -315,12 +323,12 @@ ul, ol {
 }
 
 .btn-primary {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
 }
 
 .btn-primary:hover {
-    background: var(--accent-dark);
+    background: var(--accent-fill-hover);
     color: var(--on-accent);
     transform: translateY(-1px);
 }
@@ -333,7 +341,7 @@ ul, ol {
 
 .btn-secondary:hover {
     color: var(--text);
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     background: var(--accent-soft);
     transform: translateY(-1px);
 }
@@ -638,7 +646,7 @@ ul, ol {
 }
 
 .stack-item:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     box-shadow: 0 8px 24px rgb(0 167 225 / 0.1);
     transform: translateY(-2px);
 }
@@ -763,8 +771,10 @@ ul, ol {
 }
 
 .timeline-link {
-    display: inline-block;
-    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 2px;
     font-size: 14px;
     font-weight: 600;
 }
@@ -796,7 +806,7 @@ ul, ol {
 }
 
 .project:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     box-shadow: 0 10px 28px rgb(0 167 225 / 0.09);
 }
 
@@ -834,12 +844,14 @@ ul, ol {
     list-style: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    min-height: 44px;
     cursor: pointer;
     color: var(--accent-dark);
     font-size: 15px;
     font-weight: 600;
-    padding: 10px 16px;
+    padding: 10px 18px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     background: var(--bg);
@@ -852,7 +864,7 @@ ul, ol {
 }
 
 .project-more summary:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     background: var(--accent-soft);
 }
 
@@ -893,6 +905,12 @@ ul, ol {
     margin-top: 12px;
     font-size: 15px;
     font-weight: 600;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .link-pending {
@@ -963,6 +981,9 @@ ul, ol {
 }
 
 .contact-list dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 600;
     word-break: break-word;
 }
@@ -1019,7 +1040,7 @@ ul, ol {
 .field input:focus,
 .field textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
@@ -1145,12 +1166,21 @@ ul, ol {
 
 .footer-links {
     display: grid;
-    gap: 4px;
+    justify-items: end;
     font-size: 14px;
     text-align: right;
 }
 
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
 .footer-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 14px;
     font-weight: 600;
     text-align: right;
@@ -1161,7 +1191,11 @@ ul, ol {
         grid-template-columns: 1fr;
     }
 
-    .footer-links,
+    .footer-links {
+        justify-items: start;
+        text-align: left;
+    }
+
     .footer-top {
         text-align: left;
     }
