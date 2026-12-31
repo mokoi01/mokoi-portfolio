@@ -5,7 +5,7 @@ Portfolio website of **Kaka Kendra Nugraha (mokoi)** — Junior Full-Stack Devel
 Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** through Vite. The site is a single, light, information-first page:
 
 1. **Home** — greeting, name, role, photo, Download CV + Contact me
-2. **About** — profile, facts, then two sub-blocks: **Skills** (tech stack with logos, each linking to its official docs) and **Journey** (four milestones, 2024 to PKL now, earlier schools in one footnote)
+2. **About** — profile, facts, then two sub-blocks: **Skills** (tech stack with logos, each linking to its official docs) and **Journey** (five milestones: 2024, 2025, 2026, PKL now, graduating 2027; earlier schools in one footnote)
 3. **Projects** — one tab for the 7 web projects and one for the 10 certificates
 4. **Contact** — direct email/GitHub plus a validated, rate-limited message form
 
