@@ -7,15 +7,11 @@
 <section class="hero" id="home" data-section="home">
     <div class="wrap hero-grid">
         <div class="hero-text">
-            <p class="hero-kicker reveal" style="--reveal-delay: 40ms">
-                <span class="hero-kicker-no">No. 01</span>
-                <span class="hero-kicker-rule" aria-hidden="true"></span>
-                <span>{{ $profile['role'] }} &middot; {{ $profile['location'] }}</span>
-            </p>
+            <p class="hero-kicker reveal" style="--reveal-delay: 40ms">{{ $profile['role'] }}</p>
 
             <h1 class="hero-name reveal" style="--reveal-delay: 120ms">
                 <span class="hero-name-line">Kaka Kendra</span>
-                <span class="hero-name-line hero-name-italic">Nugraha</span>
+                <span class="hero-name-line">Nugraha</span>
             </h1>
 
             <p class="hero-tagline reveal" style="--reveal-delay: 220ms">{{ $profile['tagline'] }}</p>

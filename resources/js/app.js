@@ -81,25 +81,15 @@ function initReveal() {
         return;
     }
 
-    let remaining = nodes.slice();
-
     // Reveal anything that is on screen (or has already been scrolled past),
     // so jumping via an anchor or scrolling fast never leaves content hidden.
     const check = () => {
         const limit = window.innerHeight * 0.94;
-        remaining = remaining.filter((node) => {
-            if (!node.isConnected) return false;
+        nodes.forEach((node) => {
+            if (node.classList.contains('is-visible')) return;
             const rect = node.getBoundingClientRect();
-            if (rect.top < limit) {
-                node.classList.add('is-visible');
-                return false;
-            }
-            return true;
+            if (rect.top < limit) node.classList.add('is-visible');
         });
-        if (!remaining.length) {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        }
     };
 
     let ticking = false;
@@ -116,30 +106,24 @@ function initReveal() {
     window.addEventListener('resize', onScroll, { passive: true });
     requestAnimationFrame(check);
     window.setTimeout(check, 120);
-
-    // Expose so other modules (the filter) can show freshly revealed rows.
-    window.__portfolioReveal = () => {
-        requestAnimationFrame(check);
-        window.setTimeout(check, 60);
-    };
 }
 
 function initProjectFilter() {
     const buttons = qsa('[data-filter]');
     const list = qs('[data-project-list]');
     const certList = qs('[data-certificate-list]');
-    const empty = qs('[data-filter-empty]');
     if (!buttons.length || !list || !certList) return;
 
-    const items = () => qsa('[data-cats]', list);
-
-    // Swapping panels re-runs the reveal for the newly shown rows.
-    const revealAll = () => {
-        const panel = certList.hidden ? list : certList;
-        qsa('.reveal', panel).forEach((node) => node.classList.add('is-visible'));
+    // When a visitor switches the toggle, the newly shown cards are revealed
+    // immediately with a short stagger so they never stay invisible.
+    const revealPanel = (target) => {
+        qsa('.reveal', target).forEach((node, index) => {
+            node.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 55}ms`);
+            node.classList.add('is-visible');
+        });
     };
 
-    const apply = (key) => {
+    const apply = (key, animate) => {
         buttons.forEach((btn) => {
             const active = btn.dataset.filter === key;
             btn.classList.toggle('is-active', active);
@@ -150,30 +134,17 @@ function initProjectFilter() {
         list.hidden = showCerts;
         certList.hidden = !showCerts;
 
-        if (showCerts) {
-            revealAll();
-            return;
-        }
-
-        let visible = 0;
-        items().forEach((item) => {
-            const cats = (item.dataset.cats || '').split(' ');
-            const show = key === 'all' || cats.includes(key);
-            item.hidden = !show;
-            if (show) visible += 1;
-        });
-        if (empty) empty.hidden = visible > 0;
-        revealAll();
+        if (animate) revealPanel(showCerts ? certList : list);
     };
 
     buttons.forEach((btn) => {
-        btn.addEventListener('click', () => apply(btn.dataset.filter));
+        btn.addEventListener('click', () => apply(btn.dataset.filter, true));
     });
 
-    // Links such as "See certificates" open the projects filter directly.
+    // Links such as "See certificates" open the showcase filter directly.
     qsa('[data-open-filter]').forEach((link) => {
         link.addEventListener('click', () => {
-            apply(link.dataset.openFilter);
+            apply(link.dataset.openFilter, true);
             const target = qs('#projects');
             if (!target) return;
             window.setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }), 0);

@@ -180,9 +180,11 @@ return [
         [
             'id' => 'sabung',
             'title' => 'SaBung',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['React', 'TypeScript', 'Tailwind CSS'],
             'year' => 2026,
+            'image' => 'images/projects/sabung.jpg',
+            'image_alt' => ['en' => 'SaBung dashboard screenshot', 'id' => 'Tangkapan layar dasbor SaBung'],
             'summary' => [
                 'en' => 'SaBung (Saving and Tabung) — a goal-based savings and personal balance tracker in Rupiah.',
                 'id' => 'SaBung (Saving and Tabung) — pencatat saldo dan tabungan bertarget dalam Rupiah.',
@@ -196,7 +198,7 @@ return [
         [
             'id' => 'jadwal-pelajaran',
             'title' => 'Jadwal Pelajaran',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['Laravel', 'React'],
             'year' => 2026,
             'summary' => [
@@ -212,7 +214,7 @@ return [
         [
             'id' => 'kafe-ukk',
             'title' => 'Kafe Senja',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['Laravel', 'Blade', 'Tailwind CSS'],
             'year' => 2026,
             'summary' => [
@@ -228,7 +230,7 @@ return [
         [
             'id' => 'minishop',
             'title' => 'MiniShop',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['React', 'Vite'],
             'year' => 2025,
             'summary' => [
@@ -244,9 +246,11 @@ return [
         [
             'id' => 'simplepos',
             'title' => 'SimplePOS',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['Laravel', 'Blade', 'Tailwind CSS'],
             'year' => 2025,
+            'image' => 'images/projects/simplepos.png',
+            'image_alt' => ['en' => 'SimplePOS dashboard screenshot', 'id' => 'Tangkapan layar dasbor SimplePOS'],
             'summary' => [
                 'en' => 'A Laravel point-of-sale app for product catalog, stock, promos, cashier sales and sales summaries.',
                 'id' => 'Aplikasi kasir berbasis Laravel untuk katalog produk, stok, promo, penjualan kasir, dan ringkasan penjualan.',
@@ -260,7 +264,7 @@ return [
         [
             'id' => 'omnichat-fe',
             'title' => 'Omnichat-FE',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['Next.js'],
             'year' => 2025,
             'summary' => [
@@ -276,7 +280,7 @@ return [
         [
             'id' => 'djapang',
             'title' => 'Djapang',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['Laravel'],
             'year' => 2025,
             'summary' => [
@@ -292,7 +296,7 @@ return [
         [
             'id' => 'kasku',
             'title' => 'Kasku',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['JavaScript'],
             'year' => 2025,
             'summary' => [
@@ -308,7 +312,7 @@ return [
         [
             'id' => 'game',
             'title' => 'Game',
-            'cats' => ['website'],
+            'cats' => ['web'],
             'stack' => ['TypeScript'],
             'year' => 2025,
             'summary' => [
@@ -330,6 +334,8 @@ return [
     'certificates' => [
         [
             'id' => 'coding-camp',
+            'cover' => 'certificates/covers/coding-camp.png',
+            'file' => 'certificates/coding-camp.pdf',
             'date' => ['en' => 'Jan – May 2026', 'id' => 'Jan – Mei 2026'],
             'sort' => '2026-05-11',
             'type' => 'programme',
@@ -343,19 +349,23 @@ return [
         ],
         [
             'id' => 'dicoding-smk',
+            'cover' => 'certificates/covers/dicoding-smk-2026.png',
+            'file' => 'certificates/dicoding-smk-2026.pdf',
             'date' => ['en' => '16 Apr 2026', 'id' => '16 Apr 2026'],
             'sort' => '2026-04-16',
             'type' => 'certificate',
             'title' => ['en' => 'Dicoding SMK 2026', 'id' => 'Dicoding SMK 2026'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
             'description' => [
-                'en' => 'Overall score 78%.',
-                'id' => 'Skor keseluruhan 78%.',
+                'en' => 'Short course “English for Business Communication” (3 hours) — overall score 78%.',
+                'id' => 'Kursus singkat “English for Business Communication” (3 jam) — skor keseluruhan 78%.',
             ],
             'link' => null,
         ],
         [
             'id' => 'back-end-js',
+            'cover' => 'certificates/covers/back-end-js.png',
+            'file' => 'certificates/back-end-js.pdf',
             'date' => ['en' => '15 Mar 2026', 'id' => '15 Mar 2026'],
             'sort' => '2026-03-15',
             'type' => 'certificate',
@@ -369,6 +379,8 @@ return [
         ],
         [
             'id' => 'react',
+            'cover' => 'certificates/covers/react.png',
+            'file' => 'certificates/react.pdf',
             'date' => ['en' => '9 Mar 2026', 'id' => '9 Mar 2026'],
             'sort' => '2026-03-09',
             'type' => 'certificate',
@@ -382,6 +394,8 @@ return [
         ],
         [
             'id' => 'front-end-pemula',
+            'cover' => 'certificates/covers/front-end-pemula.png',
+            'file' => 'certificates/front-end-pemula.pdf',
             'date' => ['en' => '26 Feb 2026', 'id' => '26 Feb 2026'],
             'sort' => '2026-02-26',
             'type' => 'certificate',
@@ -395,6 +409,8 @@ return [
         ],
         [
             'id' => 'javascript',
+            'cover' => 'certificates/covers/javascript.png',
+            'file' => 'certificates/javascript.pdf',
             'date' => ['en' => '11 Feb 2026', 'id' => '11 Feb 2026'],
             'sort' => '2026-02-11',
             'type' => 'certificate',
@@ -408,6 +424,8 @@ return [
         ],
         [
             'id' => 'web-dasar',
+            'cover' => 'certificates/covers/web-dasar.png',
+            'file' => 'certificates/web-dasar.pdf',
             'date' => ['en' => '29 Jan 2026', 'id' => '29 Jan 2026'],
             'sort' => '2026-01-29',
             'type' => 'certificate',
@@ -421,6 +439,8 @@ return [
         ],
         [
             'id' => 'cloud-aws',
+            'cover' => 'certificates/covers/cloud-aws.png',
+            'file' => 'certificates/cloud-aws.pdf',
             'date' => ['en' => '19 Jan 2026', 'id' => '19 Jan 2026'],
             'sort' => '2026-01-19',
             'type' => 'certificate',
@@ -434,6 +454,8 @@ return [
         ],
         [
             'id' => 'logic-101',
+            'cover' => 'certificates/covers/logic-101.png',
+            'file' => 'certificates/logic-101.pdf',
             'date' => ['en' => '17 Jan 2026', 'id' => '17 Jan 2026'],
             'sort' => '2026-01-17',
             'type' => 'certificate',
@@ -447,6 +469,8 @@ return [
         ],
         [
             'id' => 'dasar-pemrograman',
+            'cover' => 'certificates/covers/dasar-pemrograman.png',
+            'file' => 'certificates/dasar-pemrograman.pdf',
             'date' => ['en' => '13 Jan 2026', 'id' => '13 Jan 2026'],
             'sort' => '2026-01-13',
             'type' => 'certificate',

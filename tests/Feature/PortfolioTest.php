@@ -28,6 +28,9 @@ class PortfolioTest extends TestCase
         $response->assertSee('lang="en"', false);
         $response->assertSee('Kaka Kendra Nugraha');
         $response->assertSee('Junior Programmer');
+        $response->assertSee('<span class="hero-name-line">Nugraha</span>', false);
+        $response->assertDontSee('hero-name-italic', false);
+        $response->assertDontSee('No. 01');
 
         foreach (['home', 'about', 'skills', 'journey', 'projects', 'contact'] as $section) {
             $response->assertSee('id="'.$section.'"', false);
@@ -115,7 +118,56 @@ class PortfolioTest extends TestCase
         }
     }
 
-    public function test_certificates_live_inside_the_projects_filter(): void
+    public function test_projects_have_only_two_filters(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $html = $response->getContent();
+
+        foreach (['web', 'certificates'] as $key) {
+            $response->assertSee('data-filter="'.$key.'"', false);
+        }
+
+        // Exactly two toggles: Web and Certificates.
+        $this->assertSame(2, substr_count($html, 'data-filter='));
+        $this->assertStringNotContainsString('data-filter="all"', $html);
+        $response->assertDontSee('data-filter="website"', false);
+        $response->assertSee('class="showcase-toggle reveal"', false);
+        $response->assertSee('role="group"', false);
+        $response->assertSee('aria-pressed="true"', false);
+        $this->assertSame(9, substr_count($html, 'data-cats="web"'));
+        $this->assertSame(9, substr_count($html, 'class="showcase-card reveal"'));
+    }
+
+    public function test_showcase_cards_show_screenshots_and_certificate_covers(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        // Project screenshots that exist on disk are rendered.
+        foreach (['images/projects/sabung.jpg', 'images/projects/simplepos.png'] as $image) {
+            $response->assertSee($image, false);
+            $this->assertFileExists(public_path($image));
+        }
+
+        // Certificates have a cover image, a PDF and (mostly) a verify link.
+        $html = $response->getContent();
+        $this->assertSame(10, substr_count($html, 'certificates/covers/'));
+        $this->assertSame(10, preg_match_all('~certificates/[a-z0-9-]+\.pdf~', $html));
+
+        foreach ([
+            'certificates/covers/react.png',
+            'certificates/covers/coding-camp.png',
+            'certificates/react.pdf',
+        ] as $file) {
+            $response->assertSee($file, false);
+            $this->assertFileExists(public_path($file));
+        }
+
+        // Projects without a screenshot fall back to a monogram, not a broken image.
+        $response->assertSee('class="showcase-monogram"', false);
+        $response->assertDontSee('images/projects/kafe', false);
+    }
+
+    public function test_certificates_live_inside_the_showcase(): void
     {
         $response = $this->get('/')->assertOk();
 
@@ -137,27 +189,8 @@ class PortfolioTest extends TestCase
             $response->assertSee($entry);
         }
 
-        $this->assertSame(10, substr_count($response->getContent(), 'class="certificate reveal'));
+        $this->assertSame(10, substr_count($response->getContent(), 'class="showcase-card showcase-cert reveal'));
         $response->assertSee('https://www.dicoding.com/certificates/NVP7NOVWVZR0', false);
-    }
-
-    public function test_projects_have_filter_buttons(): void
-    {
-        $response = $this->get('/')->assertOk();
-
-        foreach (['all', 'website', 'certificates'] as $key) {
-            $response->assertSee('data-filter="'.$key.'"', false);
-        }
-
-        // Only three filters, no tech-specific ones.
-        $this->assertSame(3, substr_count($response->getContent(), 'data-filter='));
-        foreach (['data-filter="web"', 'data-filter="laravel"', 'data-filter="react"', 'data-filter="experiment"'] as $gone) {
-            $response->assertDontSee($gone, false);
-        }
-
-        $response->assertSee('role="group"', false);
-        $response->assertSee('aria-pressed="true"', false);
-        $this->assertSame(9, substr_count($response->getContent(), 'data-cats="website"'));
     }
 
     public function test_projects_list_the_new_websites_with_learn_more(): void
@@ -178,8 +211,7 @@ class PortfolioTest extends TestCase
             $response->assertSee($title);
         }
 
-        $this->assertSame(9, substr_count($response->getContent(), '<details class="project-more">'));
-        $this->assertSame(9, substr_count($response->getContent(), 'data-cats='));
+        $this->assertSame(9, substr_count($response->getContent(), '<details class="showcase-more">'));
         $response->assertSee('Learn more');
         $response->assertSee('Link not available yet');
 
@@ -194,7 +226,6 @@ class PortfolioTest extends TestCase
         $response->assertDontSee('Kedai Kopi Senja');
         $response->assertDontSee('E-commerce React');
     }
-
     public function test_home_page_renders_indonesian_translation(): void
     {
         $response = $this->withSession(['locale' => 'id'])->get('/');
@@ -204,6 +235,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('Tentang saya');
         $response->assertSee('Keahlian &amp; tools', false);
         $response->assertSee('Dari TK sampai kelas 12');
+        $response->assertSee('Portofolio showcase');
         $response->assertSee('Hubungi saya');
         $response->assertSee('Kaka Kendra Nugraha');
     }
