@@ -1,27 +1,34 @@
 # Mokoi Portfolio
 
-Portfolio website of **Kaka Kendra Nugraha (mokoi)** — junior programmer and Software Engineering (RPL) student at SMKN 1 Katapang.
+Portfolio website of **Kaka Kendra Nugraha (mokoi)** — Junior Full-Stack Developer and Software Engineering (RPL) student at SMKN 1 Katapang, graduating 2027.
 
-Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** through Vite. The site is a single, light, information-first page with four parts:
+Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** through Vite. The site is a single, light, information-first page:
 
-1. **Home** — intro, photo, Download CV + Contact me
-2. **About me → Skills & tools → Journey** — profile, tech stack with logos, and a lifetime timeline of certificates
-3. **Projects** — MiniShop, Kafe Senja, SimplePOS, SaBung, Djapang, Omnichat-FE, Kasku, Game, Jadwal Pelajaran (each with *Learn more*)
-4. **Contact** — direct email/GitHub + a validated, rate-limited message form
+1. **Home** — greeting, name, role, photo, Download CV + Contact me
+2. **About** — profile and facts
+3. **Skills** — tech stack with logos
+4. **Journey** — four SMK milestones (2024–2027), earlier schools in one footnote
+5. **Projects** — one tab for the 9 web projects and one for the 10 certificates
+6. **Contact** — direct email/GitHub plus a validated, rate-limited message form
 
 ## Features
 
 - Bright, clean theme (white, `#00A7E1`, deep ink `#00171F`), responsive from 320px
-- Scroll/load reveal animations (respects `prefers-reduced-motion`)
+- One typeface: **Plus Jakarta Sans**, self-hosted (variable, latin + latin-ext) in `public/fonts/`
+- Scroll reveal that respects `prefers-reduced-motion`
 - English / Indonesian switcher (keeps the current section)
+- **Projects**: the *Web* tab is default. Each project shows a screenshot or a monogram tile, then Problem, Solution, Role, Stack, a demo button and a GitHub link. Nine projects — SaBung, SimplePOS, Kafe Senja, MiniShop, Kasku, Omnichat-FE, Djapang, Jadwal Pelajaran, Game — of which two have screenshots and all but one have a repository.
+- **Certificates**: cover image only (no PDF downloads), max 4 shown at once with a *See all* button, plus a *Verify* link where the issuer provides one
 - Download CV: serves your own PDF from `public/cv/kaka-kendra-nugraha-cv.pdf` when present, otherwise generates a PDF CV from `config/portfolio.php`
-- Contact form saved to the database, spam honeypot, 5 messages/minute throttle
+- Contact form saved to the database, spam honeypot, 5 messages/minute throttle, success and error messages
 
 ## Editing content
 
-Everything shown on the page comes from **`config/portfolio.php`**: profile, `stack` (logos in `public/images/logos/`), `projects`, `journey` (certificates with verification links) and `contact`. UI labels are in `resources/lang/en/ui.php` and `resources/lang/id/ui.php`.
+Everything shown on the page comes from **`config/portfolio.php`**: `profile` (including `about`, `facts`, `previous_schools`), `journey` (4 steps), `stack` (logos in `public/images/logos/`), `projects` (with `problem`, `solution`, `role`, `stack`, `link`, `demo`, `image`), `certificates` (covers in `public/certificates/covers/`) and `contact`. UI labels are in `resources/lang/en/ui.php` and `resources/lang/id/ui.php`.
 
-To use your own CV, put it at `public/cv/kaka-kendra-nugraha-cv.pdf`.
+- A project with `demo => null` renders a disabled *Demo soon* button, and one with `link => null` renders *Repo soon* — nothing invents a URL.
+- A project with `image => null` renders a coloured monogram tile instead of an image.
+- To use your own CV, put it at `public/cv/kaka-kendra-nugraha-cv.pdf`.
 
 ## Running locally
 
@@ -41,6 +48,8 @@ php artisan serve
 ```bash
 php artisan test
 ```
+
+The suite covers the six sections and all six nav links, the single self-hosted font, the hero markup, the project cards and their labels, the certificate cap, the locale switch, the CV PDF and the contact form's validation, success, error and throttle states.
 
 ## Deployment notes
 
