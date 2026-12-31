@@ -21,7 +21,7 @@ function initMenu() {
     menuBtn.addEventListener('click', () => setOpen(menu.hidden));
     qsa('[data-mobile-link]', menu).forEach((link) => link.addEventListener('click', () => setOpen(false)));
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 860) setOpen(false);
+        if (window.innerWidth > 980) setOpen(false);
     });
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !menu.hidden) {
@@ -48,7 +48,7 @@ function initLocaleLink() {
 function initActiveNav() {
     const navLinks = qsa('[data-nav-link]');
     const sections = qsa('main [data-section]');
-    if (!navLinks.length || !sections.length) return;
+    if (!navLinks.length || !sections.length || !('IntersectionObserver' in window)) return;
 
     const setActive = (id) => {
         navLinks.forEach((link) => {
@@ -58,8 +58,6 @@ function initActiveNav() {
             else link.removeAttribute('aria-current');
         });
     };
-
-    if (!('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -72,17 +70,21 @@ function initActiveNav() {
     sections.forEach((section) => observer.observe(section));
 }
 
+function revealNodes(nodes) {
+    nodes.forEach((node) => node.classList.add('is-visible'));
+}
+
 function initReveal() {
     const nodes = qsa('.reveal');
     if (!nodes.length) return;
 
     if (prefersReducedMotion()) {
-        nodes.forEach((node) => node.classList.add('is-visible'));
+        revealNodes(nodes);
         return;
     }
 
-    // Reveal anything that is on screen (or has already been scrolled past),
-    // so jumping via an anchor or scrolling fast never leaves content hidden.
+    // Reveal anything on screen or already scrolled past so anchor jumps and
+    // fast scrolling never leave content hidden.
     const check = () => {
         const limit = window.innerHeight * 0.94;
         nodes.forEach((node) => {
@@ -105,50 +107,81 @@ function initReveal() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     requestAnimationFrame(check);
-    window.setTimeout(check, 120);
+    window.setTimeout(check, 140);
 }
 
-function initProjectFilter() {
-    const buttons = qsa('[data-filter]');
-    const list = qs('[data-project-list]');
-    const certList = qs('[data-certificate-list]');
-    if (!buttons.length || !list || !certList) return;
+function initTabs() {
+    const tabs = qsa('[data-tab]');
+    const panels = qsa('[data-panel]');
+    if (!tabs.length || !panels.length) return;
 
-    // When a visitor switches the toggle, the newly shown cards are revealed
-    // immediately with a short stagger so they never stay invisible.
-    const revealPanel = (target) => {
-        qsa('.reveal', target).forEach((node, index) => {
-            node.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 55}ms`);
-            node.classList.add('is-visible');
+    const select = (key, focus) => {
+        tabs.forEach((tab) => {
+            const active = tab.dataset.tab === key;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+            if (active && focus) tab.focus();
+        });
+        panels.forEach((panel) => {
+            const show = panel.dataset.panel === key;
+            panel.hidden = !show;
+            if (show) revealNodes(qsa('.reveal', panel).filter((n) => !n.closest('[hidden]')));
         });
     };
 
-    const apply = (key, animate) => {
-        buttons.forEach((btn) => {
-            const active = btn.dataset.filter === key;
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(tab.dataset.tab, false));
+        tab.addEventListener('keydown', (event) => {
+            const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+            let next = index;
+            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = tabs.length - 1;
+            select(tabs[next].dataset.tab, true);
         });
-
-        const showCerts = key === 'certificates';
-        list.hidden = showCerts;
-        certList.hidden = !showCerts;
-
-        if (animate) revealPanel(showCerts ? certList : list);
-    };
-
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', () => apply(btn.dataset.filter, true));
     });
 
-    // Links such as "See certificates" open the showcase filter directly.
+    // "See certificates" links open the certificate tab and scroll to it.
     qsa('[data-open-filter]').forEach((link) => {
-        link.addEventListener('click', () => {
-            apply(link.dataset.openFilter, true);
-            const target = qs('#projects');
-            if (!target) return;
-            window.setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }), 0);
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            select(link.dataset.openFilter, false);
+            qs('#projects')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         });
+    });
+}
+
+function initCertificatesToggle() {
+    const toggle = qs('[data-certs-toggle]');
+    const grid = qs('[data-certs-grid]');
+    if (!toggle || !grid) return;
+
+    const extras = qsa('[data-extra="true"]', grid);
+    if (!extras.length) return;
+
+    const openLabel = qs('[data-certs-toggle-open]', toggle);
+    const closeLabel = qs('[data-certs-toggle-close]', toggle);
+
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+
+        extras.forEach((card) => {
+            card.hidden = !next;
+            if (next) card.classList.add('is-visible');
+        });
+
+        toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        if (openLabel) openLabel.hidden = next;
+        if (closeLabel) closeLabel.hidden = !next;
+
+        if (!next) {
+            toggle.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        }
     });
 }
 
@@ -158,7 +191,8 @@ function boot() {
     initLocaleLink();
     initActiveNav();
     initReveal();
-    initProjectFilter();
+    initTabs();
+    initCertificatesToggle();
 }
 
 if (document.readyState === 'loading') {
