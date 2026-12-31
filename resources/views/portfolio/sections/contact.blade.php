@@ -4,7 +4,7 @@
 <section class="section" id="contact" data-section="contact">
     <div class="wrap">
         <header class="section-head reveal">
-            <p class="eyebrow"><span>05</span> {{ __('ui.contact.title') }}</p>
+            <p class="eyebrow">{{ __('ui.contact.eyebrow') }}</p>
             <h2 class="section-title">{{ __('ui.contact.heading') }}</h2>
             <p class="section-lead">{{ __('ui.contact.lead') }}</p>
         </header>
@@ -24,18 +24,21 @@
                 <p class="contact-note">{{ __('ui.contact.privacy_note') }}</p>
             </div>
 
-            <div class="contact-form-wrap reveal" style="--reveal-delay: 120ms">
+            <div class="contact-form-wrap reveal" style="--reveal-delay: 100ms">
                 <h3>{{ __('ui.contact.form_title') }}</h3>
 
                 @if(session('contact_success'))
-                    <div class="form-success" role="status">{{ session('contact_success') }}</div>
+                    <div class="form-success" role="status">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {{ session('contact_success') }}
+                    </div>
                 @endif
 
                 @if($errors->any())
                     <div class="form-errors" role="alert">
                         <strong>{{ __('ui.contact.error_title') }}</strong>
                         <ul>
-                            @foreach($errors->all() as $error)
+                            @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
                         </ul>

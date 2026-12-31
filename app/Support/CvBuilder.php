@@ -74,11 +74,19 @@ class CvBuilder
         $this->gap(4);
 
         $this->section($cv['education'] ?? 'Education');
-
-        foreach ($p['schooling'] ?? [] as $school) {
-            $this->paragraph($school['name'].' ('.($school['start'] ?? '').'–'.($school['end'] ?? '').')'.(isset($school['major']) ? ' — '.$school['major'] : ''), 10);
+        $this->paragraph(($profile['facts'][1]['value'] ?? '').' · '.($profile['facts'][2]['label'] ?? '').' '.($profile['facts'][2]['value'] ?? ''), 10);
+        if (! empty($p['previous_schools'])) {
+            $this->paragraph($p['previous_schools'], 9);
         }
+        $this->gap(4);
 
+        $this->section($cv['journey'] ?? 'Journey');
+        foreach ($p['journey'] ?? [] as $step) {
+            $this->paragraph($step['year'].' — '.$step['title'].'. '.$step['text'], 9.5);
+        }
+        if (! empty($p['previous_schools'])) {
+            $this->paragraph($p['previous_schools'], 9);
+        }
         $this->gap(4);
 
         $this->section($cv['projects'] ?? 'Selected Projects');
@@ -89,14 +97,14 @@ class CvBuilder
             }
 
             $this->text($project['title'].' — '.implode(', ', $project['stack']), 11, true);
-            $this->paragraph($project['summary'], 9.5);
+            $this->paragraph($project['solution'], 9.5);
             $this->gap(2);
         }
 
         $this->gap(2);
 
         if ($this->y > 110) {
-            $this->section($cv['journey'] ?? 'Certificates & programmes');
+            $this->section($cv['certificates'] ?? 'Certificates & programmes');
             foreach ($p['certificates'] ?? [] as $item) {
                 if ($this->y < self::BOTTOM_LIMIT + 24) {
                     break;

@@ -4,30 +4,31 @@
 |--------------------------------------------------------------------------
 | Portfolio Content
 |--------------------------------------------------------------------------
-| Single source of truth for the profile, school history, tech stack,
-| projects, certificates and contact data. Translatable strings use
+| Single source of truth for the profile, journey, tech stack, projects,
+| certificates and contact data. Translatable strings use
 | ['en' => ..., 'id' => ...] pairs; everything else is language-neutral.
-| Years for the schooling are computed from the current date, so the
-| timeline stays correct without editing this file.
 */
 
 $now = (int) date('Y');
-$isSeniorHigh = $now >= 2024;
 
 return [
 
     'profile' => [
         'name' => 'Kaka Kendra Nugraha',
+        'first' => [
+            'en' => 'Kaka Kendra',
+            'id' => 'Kaka Kendra',
+        ],
+        'last' => [
+            'en' => 'Nugraha',
+            'id' => 'Nugraha',
+        ],
         'nickname' => 'mokoi',
         'role' => [
-            'en' => 'Junior Programmer',
-            'id' => 'Junior Programmer',
+            'en' => 'Junior Full-Stack Developer',
+            'id' => 'Junior Full-Stack Developer',
         ],
-        'tagline' => [
-            'en' => 'Still learning, one project at a time.',
-            'id' => 'Masih belajar, satu proyek demi satu proyek.',
-        ],
-        'photo' => 'images/kenn.jpg',
+        'photo' => 'images/kenn.png',
         'photo_alt' => [
             'en' => 'Portrait of Kaka Kendra Nugraha',
             'id' => 'Foto Kaka Kendra Nugraha',
@@ -37,35 +38,33 @@ return [
         // Drop your own CV here and it will be served instead of the generated PDF.
         'cv_file' => 'cv/kaka-kendra-nugraha-cv.pdf',
         'location' => [
-            'en' => 'Katapang, Bandung Regency, Indonesia',
-            'id' => 'Katapang, Kabupaten Bandung, Indonesia',
+            'en' => 'Katapang, Bandung Regency',
+            'id' => 'Katapang, Kabupaten Bandung',
         ],
-        'hero_description' => [
-            'en' => 'A junior programmer who is still learning — Grade 12 Software Engineering (RPL) student at SMKN 1 Katapang, building web apps with HTML, CSS, PHP, Blade, React and MySQL.',
-            'id' => 'Junior programmer yang masih belajar — siswa kelas 12 Rekayasa Perangkat Lunak (RPL) di SMKN 1 Katapang, membangun aplikasi web dengan HTML, CSS, PHP, Blade, React, dan MySQL.',
+        'tagline' => [
+            'en' => 'I build web apps from the interface to the database.',
+            'id' => 'Saya membangun aplikasi web dari antarmuka sampai basis data.',
         ],
         'about' => [
             'en' => [
-                'I am Kaka Kendra Nugraha, a junior programmer and Grade 12 Software Engineering (Rekayasa Perangkat Lunak) student at SMKN 1 Katapang. I am still learning, and I enjoy turning what I learn into small, working web applications.',
-                'I build with HTML, CSS, PHP, Laravel Blade, React and MySQL, and keep everything on GitHub. I also use Figma to plan interfaces before I code them.',
-                'Before SMKN 1 Katapang I studied at TK Darussalam, SDN Cangkuang 02 and MTs Nurul Iman — the schools that led me here.',
+                'I am Kaka Kendra Nugraha, a Junior Full-Stack Developer and Grade 12 Software Engineering (RPL) student at SMKN 1 Katapang, graduating in 2027.',
+                'I work with HTML, CSS, PHP, Laravel Blade, React and MySQL, keep my code on GitHub, and plan interfaces in Figma before writing code. I have finished Dicoding classes on web, JavaScript, React, back-end and cloud, and completed the Full-Stack Web Developer learning path at Coding Camp 2026 powered by DBS Foundation.',
             ],
             'id' => [
-                'Saya Kaka Kendra Nugraha, junior programmer dan siswa kelas 12 Rekayasa Perangkat Lunak (RPL) di SMKN 1 Katapang. Saya masih belajar, dan saya senang mengubah apa yang saya pelajari menjadi aplikasi web kecil yang berfungsi.',
-                'Saya membangun aplikasi dengan HTML, CSS, PHP, Laravel Blade, React, dan MySQL, lalu menyimpannya di GitHub. Saya juga memakai Figma untuk merancang antarmuka sebelum menulis kode.',
-                'Sebelum SMKN 1 Katapang, saya bersekolah di TK Darussalam, SDN Cangkuang 02, dan MTs Nurul Iman — sekolah-sekolah yang membawa saya sampai di sini.',
+                'Saya Kaka Kendra Nugraha, Junior Full-Stack Developer dan siswa kelas 12 Rekayasa Perangkat Lunak (RPL) di SMKN 1 Katapang, lulus 2027.',
+                'Saya bekerja dengan HTML, CSS, PHP, Laravel Blade, React, dan MySQL, menyimpan kode di GitHub, dan merancang antarmuka di Figma sebelum menulis kode. Saya telah menyelesaikan kelas Dicoding tentang web, JavaScript, React, back-end, dan cloud, serta menuntaskan jalur belajar Full-Stack Web Developer di Coding Camp 2026 powered by DBS Foundation.',
             ],
         ],
         'facts' => [
             [
-                'label' => ['en' => 'Status', 'id' => 'Status'],
-                'value' => ['en' => 'Junior programmer — still learning', 'id' => 'Junior programmer — masih belajar'],
+                'label' => ['en' => 'Focus', 'id' => 'Fokus'],
+                'value' => ['en' => 'Web apps, front-end & back-end', 'id' => 'Aplikasi web, front-end & back-end'],
             ],
             [
-                'label' => ['en' => 'School', 'id' => 'Pendidikan'],
+                'label' => ['en' => 'Education', 'id' => 'Pendidikan'],
                 'value' => [
-                    'en' => $isSeniorHigh ? 'SMKN 1 Katapang — Grade 12, Software Engineering (RPL)' : 'SMKN 1 Katapang — Software Engineering (RPL)',
-                    'id' => $isSeniorHigh ? 'SMKN 1 Katapang — kelas 12, Rekayasa Perangkat Lunak (RPL)' : 'SMKN 1 Katapang — Rekayasa Perangkat Lunak (RPL)',
+                    'en' => 'SMKN 1 Katapang — Software Engineering (RPL)' . ($now < 2027 ? ', Grade 12' : ''),
+                    'id' => 'SMKN 1 Katapang — Rekayasa Perangkat Lunak (RPL)' . ($now < 2027 ? ', kelas 12' : ''),
                 ],
             ],
             [
@@ -73,56 +72,61 @@ return [
                 'value' => ['en' => '2027', 'id' => '2027'],
             ],
             [
-                'label' => ['en' => 'Focus', 'id' => 'Fokus'],
-                'value' => ['en' => 'Web development (front-end & back-end)', 'id' => 'Pengembangan web (front-end & back-end)'],
+                'label' => ['en' => 'Based in', 'id' => 'Domisili'],
+                'value' => ['en' => 'Katapang, Bandung Regency', 'id' => 'Katapang, Kabupaten Bandung'],
             ],
         ],
         'cv_summary' => [
-            'en' => 'Junior programmer and Grade 12 Software Engineering (RPL) student at SMKN 1 Katapang (graduating 2027). Builds web applications with HTML, CSS, PHP, Laravel Blade, React and MySQL; has completed Dicoding classes on web, JavaScript, React, back-end and cloud, and graduated from Coding Camp 2026 powered by DBS Foundation (Full-Stack Web Developer).',
-            'id' => 'Junior programmer dan siswa kelas 12 Rekayasa Perangkat Lunak (RPL) di SMKN 1 Katapang (lulus 2027). Membangun aplikasi web dengan HTML, CSS, PHP, Laravel Blade, React, dan MySQL; telah menyelesaikan kelas Dicoding tentang web, JavaScript, React, back-end, dan cloud, serta lulus dari Coding Camp 2026 powered by DBS Foundation (Full-Stack Web Developer).',
+            'en' => 'Junior Full-Stack Developer and Grade 12 Software Engineering (RPL) student at SMKN 1 Katapang (graduating 2027). Builds web applications with HTML, CSS, PHP, Laravel Blade, React and MySQL. Completed Dicoding classes on web, JavaScript, React, back-end and cloud, and the Full-Stack Web Developer learning path at Coding Camp 2026 powered by DBS Foundation.',
+            'id' => 'Junior Full-Stack Developer dan siswa kelas 12 Rekayasa Perangkat Lunak (RPL) di SMKN 1 Katapang (lulus 2027). Membangun aplikasi web dengan HTML, CSS, PHP, Laravel Blade, React, dan MySQL. Menyelesaikan kelas Dicoding tentang web, JavaScript, React, back-end, dan cloud, serta jalur belajar Full-Stack Web Developer di Coding Camp 2026 powered by DBS Foundation.',
         ],
     ],
 
     /*
-    | Schooling — earliest first. `end` is null for the current school,
-    | `status` marks the in-progress entry and `note` adds the class/year.
+    | Journey — focused on SMK. `previous_schools` keeps the earlier schools
+    | as a single footnote so the timeline stays short.
     */
-    'schooling' => [
+    'journey' => [
         [
-            'name' => 'TK Darussalam',
-            'level' => ['en' => 'Kindergarten', 'id' => 'TK'],
-            'start' => 2011,
-            'end' => 2013,
-            'note' => null,
+            'year' => '2024',
+            'title' => ['en' => 'Started SMKN 1 Katapang', 'id' => 'Masuk SMKN 1 Katapang'],
+            'text' => [
+                'en' => 'Software Engineering (RPL). HTML, CSS and PHP at the start; Git and GitHub from the first project.',
+                'id' => 'Rekayasa Perangkat Lunak (RPL). Mulai dari HTML, CSS, dan PHP; Git dan GitHub sejak proyek pertama.',
+            ],
         ],
         [
-            'name' => 'SDN Cangkuang 02',
-            'level' => ['en' => 'Elementary school', 'id' => 'SD'],
-            'start' => 2013,
-            'end' => 2019,
-            'note' => null,
+            'year' => '2025',
+            'title' => ['en' => 'Laravel and React projects', 'id' => 'Proyek Laravel dan React'],
+            'text' => [
+                'en' => 'Built SimplePOS, MiniShop and Kafe Senja — Blade, Tailwind CSS, MySQL and React.',
+                'id' => 'Membangun SimplePOS, MiniShop, dan Kafe Senja — Blade, Tailwind CSS, MySQL, dan React.',
+            ],
         ],
         [
-            'name' => 'MTs Nurul Iman',
-            'level' => ['en' => 'Junior high school', 'id' => 'MTs'],
-            'start' => 2018,
-            'end' => 2024,
-            'note' => null,
+            'year' => '2026',
+            'title' => ['en' => 'Coding Camp 2026 & Dicoding', 'id' => 'Coding Camp 2026 & Dicoding'],
+            'text' => [
+                'en' => 'Completed the Full-Stack Web Developer path at Coding Camp 2026 powered by DBS Foundation (capstone BeinBout) and eight Dicoding classes.',
+                'id' => 'Menuntaskan jalur Full-Stack Web Developer di Coding Camp 2026 powered by DBS Foundation (capstone BeinBout) dan delapan kelas Dicoding.',
+            ],
         ],
         [
-            'name' => 'SMKN 1 Katapang',
-            'level' => ['en' => 'Vocational high school', 'id' => 'SMK'],
-            'major' => ['en' => 'Software Engineering (RPL)', 'id' => 'Rekayasa Perangkat Lunak (RPL)'],
-            'start' => 2024,
-            'end' => 2027,
-            'status' => ['en' => 'Grade 12 · graduating 2027', 'id' => 'Kelas 12 · lulus 2027'],
-            'note' => null,
+            'year' => '2027',
+            'title' => ['en' => 'Graduating', 'id' => 'Lulus'],
+            'text' => [
+                'en' => 'Graduating from SMKN 1 Katapang, ready for the next step.',
+                'id' => 'Lulus dari SMKN 1 Katapang, siap ke langkah berikutnya.',
+            ],
         ],
+    ],
+    'previous_schools' => [
+        'en' => 'TK Darussalam, SDN Cangkuang 02, MTs Nurul Iman.',
+        'id' => 'TK Darussalam, SDN Cangkuang 02, MTs Nurul Iman.',
     ],
 
     /*
     | Tech stack with logos. Logos live in public/images/logos/*.svg.
-    | `note` is a short honest description of how each one is used.
     */
     'stack' => [
         [
@@ -173,27 +177,140 @@ return [
     ],
 
     /*
-    | Projects — real repositories from github.com/mokoi01, plus one that is
-    | still being built. `cats` drive the filter toggle; `year` sorts them.
+    | Projects — real repositories from github.com/mokoi01. `problem` and
+    | `solution` describe what it does, `role` states who built it, `demo`
+    | stays null until a real live URL exists.
     */
     'projects' => [
         [
             'id' => 'sabung',
             'title' => 'SaBung',
             'cats' => ['web'],
-            'stack' => ['React', 'TypeScript', 'Tailwind CSS'],
+            'stack' => ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
             'year' => 2026,
             'image' => 'images/projects/sabung.jpg',
             'image_alt' => ['en' => 'SaBung dashboard screenshot', 'id' => 'Tangkapan layar dasbor SaBung'],
-            'summary' => [
-                'en' => 'SaBung (Saving and Tabung) — a goal-based savings and personal balance tracker in Rupiah.',
-                'id' => 'SaBung (Saving and Tabung) — pencatat saldo dan tabungan bertarget dalam Rupiah.',
+            'problem' => [
+                'en' => 'Saving goals are hard to track in a spreadsheet — you cannot tell what money is already set aside and what is still free.',
+                'id' => 'Target tabungan sulit dilacak di spreadsheet — sulit membedakan uang yang sudah disisihkan dan yang masih bebas.',
             ],
-            'details' => [
-                'en' => 'Built with React, Vite, TypeScript, Tailwind CSS, Lucide and Recharts. Runs entirely in the browser: data is stored in localStorage with no account or server.',
-                'id' => 'Dibangun dengan React, Vite, TypeScript, Tailwind CSS, Lucide, dan Recharts. Berjalan sepenuhnya di browser: data disimpan di localStorage tanpa akun atau server.',
+            'solution' => [
+                'en' => 'A browser-only app (Saving and Tabung) that separates free balance from money set aside per goal, with charts, export and import through localStorage.',
+                'id' => 'Aplikasi browser (Saving and Tabung) yang memisahkan saldo bebas dan dana tersisih per target, lengkap dengan grafik serta ekspor/impor lewat localStorage.',
             ],
+            'role' => ['en' => 'Solo — design and development', 'id' => 'Solo — desain dan pengembangan'],
             'link' => 'https://github.com/mokoi01/sabung',
+            'demo' => null,
+        ],
+        [
+            'id' => 'simplepos',
+            'title' => 'SimplePOS',
+            'cats' => ['web'],
+            'stack' => ['Laravel', 'Blade', 'Tailwind CSS', 'MySQL'],
+            'year' => 2025,
+            'image' => 'images/projects/simplepos.png',
+            'image_alt' => ['en' => 'SimplePOS dashboard screenshot', 'id' => 'Tangkapan layar dasbor SimplePOS'],
+            'problem' => [
+                'en' => 'A shop needs products, stock, promos and daily sales records in one place instead of separate notes.',
+                'id' => 'Toko butuh data produk, stok, promo, dan catatan penjualan harian di satu tempat, bukan di catatan terpisah.',
+            ],
+            'solution' => [
+                'en' => 'A Laravel point-of-sale app: role-based access, product and stock management, scheduled promos, cashier cart with discounts and change, receipts, and Excel export.',
+                'id' => 'Aplikasi kasir Laravel: akses berbasis role, kelola produk dan stok, promo terjadwal, keranjang kasir dengan diskon dan kembalian, struk, serta ekspor Excel.',
+            ],
+            'role' => ['en' => 'Team of two (mokoi01 & kkrifqi)', 'id' => 'Tim dua orang (mokoi01 & kkrifqi)'],
+            'link' => 'https://github.com/mokoi01/SimplePOS',
+            'demo' => null,
+        ],
+        [
+            'id' => 'kafe-ukk',
+            'title' => 'Kafe Senja',
+            'cats' => ['web'],
+            'stack' => ['Laravel', 'Blade', 'Tailwind CSS', 'Sanctum'],
+            'year' => 2026,
+            'problem' => [
+                'en' => 'A café takes orders and refills ingredients by hand, so stock is often out of date.',
+                'id' => 'Kafe menerima pesanan dan mencatat bahan secara manual, sehingga stok sering tidak sesuai.',
+            ],
+            'solution' => [
+                'en' => 'Manager, cashier and customer roles: recipes reduce ingredient stock automatically, service tax is calculated, and customers order and track their order from an Android app.',
+                'id' => 'Tiga peran (manajer, kasir, pelanggan): resep mengurangi stok bahan otomatis, pajak layanan dihitung, dan pelanggan memesan serta memantau pesanannya dari aplikasi Android.',
+            ],
+            'role' => ['en' => 'Solo — school assessment (UKK)', 'id' => 'Solo — penilaian sekolah (UKK)'],
+            'link' => 'https://github.com/mokoi01/Kafe-UKK',
+            'demo' => null,
+        ],
+        [
+            'id' => 'minishop',
+            'title' => 'MiniShop',
+            'cats' => ['web'],
+            'stack' => ['React', 'Vite', 'Tailwind CSS', 'React Router'],
+            'year' => 2025,
+            'problem' => [
+                'en' => 'Practice fetching product data from an API and turning it into a usable catalogue.',
+                'id' => 'Latihan mengambil data produk dari API dan mengubahnya menjadi katalog yang bisa dipakai.',
+            ],
+            'solution' => [
+                'en' => 'An e-commerce front-end with search, category filter, pagination, a product detail page, a cart with quantity control, and a simple login stored in localStorage.',
+                'id' => 'Front-end e-commerce dengan pencarian, filter kategori, pagination, halaman detail produk, keranjang dengan pengatur jumlah, dan login sederhana lewat localStorage.',
+            ],
+            'role' => ['en' => 'Solo — school assignment', 'id' => 'Solo — tugas sekolah'],
+            'link' => 'https://github.com/mokoi01/minishop',
+            'demo' => null,
+        ],
+        [
+            'id' => 'kasku',
+            'title' => 'Kasku',
+            'cats' => ['web'],
+            'stack' => ['JavaScript', 'PHP', 'MySQL'],
+            'year' => 2025,
+            'problem' => [
+                'en' => 'Class cash was recorded on paper, so the balance was hard to check.',
+                'id' => 'Kas kelas dicatat di buku, sehingga saldonya sulit dicek.',
+            ],
+            'solution' => [
+                'en' => 'A class cash web app: PIN login, income and expense entries, and a history page for students and admins.',
+                'id' => 'Aplikasi web kas kelas: login PIN, catat pemasukan dan pengeluaran, serta halaman riwayat untuk siswa dan admin.',
+            ],
+            'role' => ['en' => 'Team of two (mokoi01 & Tiannn-r)', 'id' => 'Tim dua orang (mokoi01 & Tiannn-r)'],
+            'link' => 'https://github.com/mokoi01/Kasku',
+            'demo' => null,
+        ],
+        [
+            'id' => 'omnichat-fe',
+            'title' => 'Omnichat-FE',
+            'cats' => ['web'],
+            'stack' => ['Next.js', 'TypeScript'],
+            'year' => 2025,
+            'problem' => [
+                'en' => 'Questions from prospective students arrive from several channels and are easy to lose track of.',
+                'id' => 'Pertanyaan calon siswa masuk dari beberapa kanal dan mudah terlewat.',
+            ],
+            'solution' => [
+                'en' => 'A school inquiry dashboard front-end built in Next.js with help from v0, ready to connect to a chat back-end.',
+                'id' => 'Front-end dasbor pertanyaan sekolah dengan Next.js, dibangun dengan bantuan v0, siap disambungkan ke back-end chat.',
+            ],
+            'role' => ['en' => 'Front-end — built with v0', 'id' => 'Front-end — dibangun dengan v0'],
+            'link' => 'https://github.com/mokoi01/Omnichat-FE',
+            'demo' => null,
+        ],
+        [
+            'id' => 'djapang',
+            'title' => 'Djapang',
+            'cats' => ['web'],
+            'stack' => ['Laravel', 'Blade', 'MySQL'],
+            'year' => 2025,
+            'problem' => [
+                'en' => 'A school assignment to build a Laravel web app from scratch.',
+                'id' => 'Tugas sekolah untuk membangun aplikasi web Laravel dari nol.',
+            ],
+            'solution' => [
+                'en' => 'A Laravel project covering routing, Blade views, controllers and MySQL for a PKK assignment.',
+                'id' => 'Proyek Laravel yang mencakup routing, view Blade, controller, dan MySQL untuk tugas PKK.',
+            ],
+            'role' => ['en' => 'Solo — PKK assignment', 'id' => 'Solo — tugas PKK'],
+            'link' => 'https://github.com/mokoi01/Djapang',
+            'demo' => null,
         ],
         [
             'id' => 'jadwal-pelajaran',
@@ -201,285 +318,141 @@ return [
             'cats' => ['web'],
             'stack' => ['Laravel', 'React'],
             'year' => 2026,
-            'summary' => [
-                'en' => 'A school lesson-schedule app with a Laravel back-end and a React front-end — still in progress.',
-                'id' => 'Aplikasi jadwal pelajaran sekolah dengan back-end Laravel dan front-end React — masih dikerjakan.',
+            'problem' => [
+                'en' => 'A school timetable is printed once and is hard to change when lessons move.',
+                'id' => 'Jadwal pelajaran dicetak sekali dan sulit diubah saat jam pelajaran bergeser.',
             ],
-            'details' => [
-                'en' => 'Details, screenshots and the repository link will be added later.',
-                'id' => 'Detail, tangkapan layar, dan tautan repositori akan ditambahkan kemudian.',
+            'solution' => [
+                'en' => 'A Laravel API with a React front-end for viewing and editing class timetables — still in progress, so no repository yet.',
+                'id' => 'API Laravel dengan front-end React untuk melihat dan menyunting jadwal kelas — masih dikerjakan, repositori belum tersedia.',
             ],
+            'role' => ['en' => 'Solo — in progress', 'id' => 'Solo — masih dikerjakan'],
             'link' => null,
-        ],
-        [
-            'id' => 'kafe-ukk',
-            'title' => 'Kafe Senja',
-            'cats' => ['web'],
-            'stack' => ['Laravel', 'Blade', 'Tailwind CSS'],
-            'year' => 2026,
-            'summary' => [
-                'en' => 'A café management system for a UKK school assessment: manager, cashier and customer roles, with a customer app.',
-                'id' => 'Sistem manajemen kafe untuk penilaian UKK sekolah: peran manajer, kasir, dan pelanggan, dengan aplikasi pelanggan.',
-            ],
-            'details' => [
-                'en' => 'Roles for Manager, Cashier and Customer, a Laravel web app with Blade and Tailwind CSS plus a customer app and APK build.',
-                'id' => 'Tiga peran (Manajer, Kasir, Pelanggan), aplikasi web Laravel dengan Blade dan Tailwind CSS beserta aplikasi pelanggan dan build APK.',
-            ],
-            'link' => 'https://github.com/mokoi01/Kafe-UKK',
-        ],
-        [
-            'id' => 'minishop',
-            'title' => 'MiniShop',
-            'cats' => ['web'],
-            'stack' => ['React', 'Vite'],
-            'year' => 2025,
-            'summary' => [
-                'en' => 'A simple e-commerce front-end: browse products, search by name, filter by category, view product detail and add items to a cart.',
-                'id' => 'Front-end e-commerce sederhana: melihat produk, mencari berdasarkan nama, memfilter kategori, melihat detail produk, dan menambahkan ke keranjang.',
-            ],
-            'details' => [
-                'en' => 'Built with React and Vite, with product data from the Fake Store API, category filters, pagination and a shopping cart.',
-                'id' => 'Dibangun dengan React dan Vite, memakai data produk dari Fake Store API, filter kategori, pagination, dan keranjang belanja.',
-            ],
-            'link' => 'https://github.com/mokoi01/minishop',
-        ],
-        [
-            'id' => 'simplepos',
-            'title' => 'SimplePOS',
-            'cats' => ['web'],
-            'stack' => ['Laravel', 'Blade', 'Tailwind CSS'],
-            'year' => 2025,
-            'image' => 'images/projects/simplepos.png',
-            'image_alt' => ['en' => 'SimplePOS dashboard screenshot', 'id' => 'Tangkapan layar dasbor SimplePOS'],
-            'summary' => [
-                'en' => 'A Laravel point-of-sale app for product catalog, stock, promos, cashier sales and sales summaries.',
-                'id' => 'Aplikasi kasir berbasis Laravel untuk katalog produk, stok, promo, penjualan kasir, dan ringkasan penjualan.',
-            ],
-            'details' => [
-                'en' => 'Blade + Tailwind CSS interface with role-based access, server-side DataTables and cashier transactions.',
-                'id' => 'Antarmuka Blade + Tailwind CSS dengan akses berbasis role, DataTables server-side, dan transaksi kasir.',
-            ],
-            'link' => 'https://github.com/mokoi01/SimplePOS',
-        ],
-        [
-            'id' => 'omnichat-fe',
-            'title' => 'Omnichat-FE',
-            'cats' => ['web'],
-            'stack' => ['Next.js'],
-            'year' => 2025,
-            'summary' => [
-                'en' => 'The front-end of an omnichannel chat app, built as a school inquiry dashboard.',
-                'id' => 'Front-end aplikasi chat omnichannel, dibangun sebagai dasbor pertanyaan sekolah.',
-            ],
-            'details' => [
-                'en' => 'A Next.js front-end project (built with v0).',
-                'id' => 'Proyek front-end Next.js (dibangun dengan v0).',
-            ],
-            'link' => 'https://github.com/mokoi01/Omnichat-FE',
-        ],
-        [
-            'id' => 'djapang',
-            'title' => 'Djapang',
-            'cats' => ['web'],
-            'stack' => ['Laravel'],
-            'year' => 2025,
-            'summary' => [
-                'en' => 'A Laravel web application built for a PKK assignment.',
-                'id' => 'Aplikasi web Laravel yang dibuat untuk tugas PKK.',
-            ],
-            'details' => [
-                'en' => 'A Laravel project exploring routing, Blade views, controllers and MySQL.',
-                'id' => 'Proyek Laravel untuk mendalami routing, view Blade, controller, dan MySQL.',
-            ],
-            'link' => 'https://github.com/mokoi01/Djapang',
-        ],
-        [
-            'id' => 'kasku',
-            'title' => 'Kasku',
-            'cats' => ['web'],
-            'stack' => ['JavaScript'],
-            'year' => 2025,
-            'summary' => [
-                'en' => 'A cash-record web app experiment made for a school assignment.',
-                'id' => 'Eksperimen aplikasi web pencatatan kas untuk tugas sekolah.',
-            ],
-            'details' => [
-                'en' => 'A small browser-based cash book; the repository holds the source.',
-                'id' => 'Buku kas kecil berbasis browser; sumbernya ada di repositori.',
-            ],
-            'link' => 'https://github.com/mokoi01/Kasku',
+            'demo' => null,
         ],
         [
             'id' => 'game',
             'title' => 'Game',
             'cats' => ['web'],
-            'stack' => ['TypeScript'],
+            'stack' => ['TypeScript', 'Vite'],
             'year' => 2025,
-            'summary' => [
-                'en' => 'A small "full AI" game experiment written in TypeScript.',
-                'id' => 'Eksperimen game kecil "full ai" yang ditulis dengan TypeScript.',
+            'problem' => [
+                'en' => 'A way to learn how a game loop, physics and canvas rendering work together.',
+                'id' => 'Cara mempelajari bagaimana game loop, fisika, dan render canvas bekerja bersama.',
             ],
-            'details' => [
-                'en' => 'An experiment with TypeScript and browser game loops.',
-                'id' => 'Eksperimen dengan TypeScript dan game loop di browser.',
+            'solution' => [
+                'en' => 'A small browser game written in TypeScript with its own engine, levels and on-screen touch controls.',
+                'id' => 'Game browser kecil dengan TypeScript, punya engine, level, dan kontrol sentuh di layar.',
             ],
+            'role' => ['en' => 'Solo — experiment', 'id' => 'Solo — eksperimen'],
             'link' => 'https://github.com/mokoi01/game',
+            'demo' => null,
         ],
     ],
 
     /*
-    | Certificates & programmes. `type` is `certificate` or `programme`;
-    | `link` is a public verification URL when available. Sorted newest first.
+    | Certificates & programmes. Shown as covers only; `link` opens the
+    | public verification page on dicoding.com when available.
     */
     'certificates' => [
         [
             'id' => 'coding-camp',
             'cover' => 'certificates/covers/coding-camp.png',
-            'file' => 'certificates/coding-camp.pdf',
             'date' => ['en' => 'Jan – May 2026', 'id' => 'Jan – Mei 2026'],
             'sort' => '2026-05-11',
             'type' => 'programme',
             'title' => ['en' => 'Coding Camp 2026 powered by DBS Foundation', 'id' => 'Coding Camp 2026 powered by DBS Foundation'],
-            'issuer' => ['en' => 'DBS Foundation · Full-Stack Web Developer learning path', 'id' => 'DBS Foundation · Jalur belajar Full-Stack Web Developer'],
-            'description' => [
-                'en' => 'Graduated (Full) after the Full-Stack Web Developer learning path, with the capstone project BeinBout (team CC26-PS072).',
-                'id' => 'Lulus (Full) dari jalur belajar Full-Stack Web Developer dengan proyek capstone BeinBout (tim CC26-PS072).',
-            ],
+            'issuer' => ['en' => 'DBS Foundation · Full-Stack Web Developer', 'id' => 'DBS Foundation · Full-Stack Web Developer'],
             'link' => null,
         ],
         [
             'id' => 'dicoding-smk',
             'cover' => 'certificates/covers/dicoding-smk-2026.png',
-            'file' => 'certificates/dicoding-smk-2026.pdf',
             'date' => ['en' => '16 Apr 2026', 'id' => '16 Apr 2026'],
             'sort' => '2026-04-16',
             'type' => 'certificate',
             'title' => ['en' => 'Dicoding SMK 2026', 'id' => 'Dicoding SMK 2026'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'Short course “English for Business Communication” (3 hours) — overall score 78%.',
-                'id' => 'Kursus singkat “English for Business Communication” (3 jam) — skor keseluruhan 78%.',
-            ],
             'link' => null,
         ],
         [
             'id' => 'back-end-js',
             'cover' => 'certificates/covers/back-end-js.png',
-            'file' => 'certificates/back-end-js.pdf',
             'date' => ['en' => '15 Mar 2026', 'id' => '15 Mar 2026'],
             'sort' => '2026-03-15',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Back-End Pemula dengan JavaScript', 'id' => 'Belajar Back-End Pemula dengan JavaScript'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'Building a simple RESTful API and understanding how client and server communicate.',
-                'id' => 'Membuat RESTful API sederhana dan memahami cara client dan server berkomunikasi.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/GRX5WD1YKZ0M',
         ],
         [
             'id' => 'react',
             'cover' => 'certificates/covers/react.png',
-            'file' => 'certificates/react.pdf',
             'date' => ['en' => '9 Mar 2026', 'id' => '9 Mar 2026'],
             'sort' => '2026-03-09',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Membuat Aplikasi Web dengan React', 'id' => 'Belajar Membuat Aplikasi Web dengan React'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'Reusable components, state, and reactive web applications with React.',
-                'id' => 'Komponen yang dapat dipakai ulang, state, dan aplikasi web reaktif dengan React.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/NVP7NOVWVZR0',
         ],
         [
             'id' => 'front-end-pemula',
             'cover' => 'certificates/covers/front-end-pemula.png',
-            'file' => 'certificates/front-end-pemula.pdf',
             'date' => ['en' => '26 Feb 2026', 'id' => '26 Feb 2026'],
             'sort' => '2026-02-26',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Membuat Front-End Web untuk Pemula', 'id' => 'Belajar Membuat Front-End Web untuk Pemula'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'Interactive front-end apps with DOM manipulation and web storage.',
-                'id' => 'Aplikasi front-end interaktif dengan manipulasi DOM dan web storage.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/MEPJOKVNWZ3V',
         ],
         [
             'id' => 'javascript',
             'cover' => 'certificates/covers/javascript.png',
-            'file' => 'certificates/javascript.pdf',
             'date' => ['en' => '11 Feb 2026', 'id' => '11 Feb 2026'],
             'sort' => '2026-02-11',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Dasar Pemrograman JavaScript', 'id' => 'Belajar Dasar Pemrograman JavaScript'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'JavaScript fundamentals for web development with Node.js.',
-                'id' => 'Dasar JavaScript untuk pengembangan web dengan Node.js.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/L4PQ9RGJOPO1',
         ],
         [
             'id' => 'web-dasar',
             'cover' => 'certificates/covers/web-dasar.png',
-            'file' => 'certificates/web-dasar.pdf',
             'date' => ['en' => '29 Jan 2026', 'id' => '29 Jan 2026'],
             'sort' => '2026-01-29',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Dasar Pemrograman Web', 'id' => 'Belajar Dasar Pemrograman Web'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'HTML and CSS foundations for building websites.',
-                'id' => 'Fondasi HTML dan CSS untuk membangun website.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/GRX5JVJNYX0M',
         ],
         [
             'id' => 'cloud-aws',
             'cover' => 'certificates/covers/cloud-aws.png',
-            'file' => 'certificates/cloud-aws.pdf',
             'date' => ['en' => '19 Jan 2026', 'id' => '19 Jan 2026'],
             'sort' => '2026-01-19',
             'type' => 'certificate',
             'title' => ['en' => 'Belajar Dasar Cloud dan Gen AI di AWS', 'id' => 'Belajar Dasar Cloud dan Gen AI di AWS'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'AWS Cloud basics: services, global infrastructure and pricing.',
-                'id' => 'Dasar AWS Cloud: layanan, infrastruktur global, dan harga.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/QLZ96W617Z5D',
         ],
         [
             'id' => 'logic-101',
             'cover' => 'certificates/covers/logic-101.png',
-            'file' => 'certificates/logic-101.pdf',
             'date' => ['en' => '17 Jan 2026', 'id' => '17 Jan 2026'],
             'sort' => '2026-01-17',
             'type' => 'certificate',
             'title' => ['en' => 'Pengenalan ke Logika Pemrograman (Programming Logic 101)', 'id' => 'Pengenalan ke Logika Pemrograman (Programming Logic 101)'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'Basic programming logic and problem solving.',
-                'id' => 'Logika pemrograman dasar dan pemecahan masalah.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/NVP7J0J1OXR0',
         ],
         [
             'id' => 'dasar-pemrograman',
             'cover' => 'certificates/covers/dasar-pemrograman.png',
-            'file' => 'certificates/dasar-pemrograman.pdf',
             'date' => ['en' => '13 Jan 2026', 'id' => '13 Jan 2026'],
             'sort' => '2026-01-13',
             'type' => 'certificate',
             'title' => ['en' => 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software', 'id' => 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software'],
             'issuer' => ['en' => 'Dicoding Indonesia', 'id' => 'Dicoding Indonesia'],
-            'description' => [
-                'en' => 'First step into software development with HTML, CSS and JavaScript basics.',
-                'id' => 'Langkah awal menjadi pengembang software dengan dasar HTML, CSS, dan JavaScript.',
-            ],
             'link' => 'https://www.dicoding.com/certificates/QLZ96W687Z5D',
         ],
     ],
