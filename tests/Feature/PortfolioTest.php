@@ -170,11 +170,12 @@ class PortfolioTest extends TestCase
         $this->assertStringNotContainsString('lifetime-years', $en);
 
         // Journey is focused on SMK, earlier schools are one footnote.
-        foreach (['2024', '2025', '2026', 'Now', 'SMKN 1 Katapang', 'PKL'] as $needle) {
+        foreach (['2024', '2025', '2026', 'Now', '2027', 'SMKN 1 Katapang', 'PKL', 'Graduating'] as $needle) {
             $this->assertStringContainsString($needle, $en);
         }
         $this->assertStringContainsString('Not graduated yet', $en);
-        $this->assertStringNotContainsString('Graduating from SMKN 1 Katapang', $en);
+        $this->assertStringContainsString('still in the PKL phase', $en);
+        $this->assertStringContainsString('Graduating from SMKN 1 Katapang in 2027', $en);
         $this->assertStringContainsString('Before SMK', $en);
         $this->assertSame(1, substr_count($en, 'TK Darussalam'));
 
@@ -183,7 +184,9 @@ class PortfolioTest extends TestCase
         $idResponse->assertSee('Tech stack &amp; tools', false);
         $idResponse->assertSee('Perjalanan sejauh ini.');
         $idResponse->assertSee('PKL — praktik kerja lapangan');
+        $idResponse->assertSee('masih di fase PKL');
         $idResponse->assertSee('Belum lulus');
+        $idResponse->assertSee('Lulus dari SMKN 1 Katapang pada 2027.');
         $idResponse->assertSee('Halo, saya');
         $idResponse->assertSee('Yang sudah saya bangun.');
         $idResponse->assertSee('Junior Full-Stack Developer');

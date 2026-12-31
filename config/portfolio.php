@@ -117,10 +117,19 @@ return [
         ],
         [
             'year' => ['en' => 'Now', 'id' => 'Kini'],
+            'current' => true,
             'title' => ['en' => 'PKL — field work practice', 'id' => 'PKL — praktik kerja lapangan'],
             'text' => [
-                'en' => 'Doing PKL in Grade 12 at SMKN 1 Katapang. Not graduated yet — graduating in 2027.',
-                'id' => 'Sedang PKL di kelas 12 SMKN 1 Katapang. Belum lulus — lulus 2027.',
+                'en' => 'In Grade 12 at SMKN 1 Katapang, still in the PKL phase. Not graduated yet.',
+                'id' => 'Kelas 12 SMKN 1 Katapang, masih di fase PKL. Belum lulus.',
+            ],
+        ],
+        [
+            'year' => '2027',
+            'title' => ['en' => 'Graduating', 'id' => 'Lulus'],
+            'text' => [
+                'en' => 'Graduating from SMKN 1 Katapang in 2027.',
+                'id' => 'Lulus dari SMKN 1 Katapang pada 2027.',
             ],
         ],
     ],

@@ -56,7 +56,7 @@
 
             <ol class="timeline">
                 @foreach($p['journey'] as $step)
-                    <li class="timeline-item reveal {{ $loop->last ? 'is-current' : '' }}" style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                    <li class="timeline-item reveal {{ !empty($step['current']) ? 'is-current' : '' }}" style="--reveal-delay: {{ $loop->index * 70 }}ms">
                         <span class="timeline-year">{{ $step['year'] }}</span>
                         <span class="timeline-node" aria-hidden="true"></span>
                         <div class="timeline-body">
