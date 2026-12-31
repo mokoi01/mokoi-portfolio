@@ -76,40 +76,46 @@ function initReveal() {
     const nodes = qsa('.reveal');
     if (!nodes.length) return;
 
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    if (prefersReducedMotion()) {
         nodes.forEach((node) => node.classList.add('is-visible'));
         return;
     }
 
-    // Elements already on screen when the page opens animate in immediately,
-    // staggered by their --reveal-delay.
-    const inView = (node) => {
-        const rect = node.getBoundingClientRect();
-        return rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
+    let remaining = nodes.slice();
+
+    // Reveal anything that is on screen (or has already been scrolled past),
+    // so jumping via an anchor or scrolling fast never leaves content hidden.
+    const check = () => {
+        const limit = window.innerHeight * 0.94;
+        remaining = remaining.filter((node) => {
+            const rect = node.getBoundingClientRect();
+            if (rect.top < limit) {
+                node.classList.add('is-visible');
+                return false;
+            }
+            return true;
+        });
+        if (!remaining.length) {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        }
     };
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
-    );
-
-    requestAnimationFrame(() => {
-        nodes.forEach((node) => {
-            if (inView(node)) {
-                node.classList.add('is-visible');
-                observer.unobserve(node);
-            } else {
-                observer.observe(node);
-            }
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            ticking = false;
+            check();
         });
-    });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    // First paint: elements already on screen (the hero) animate in via CSS delay.
+    requestAnimationFrame(check);
+    window.setTimeout(check, 120);
 }
 
 function boot() {
