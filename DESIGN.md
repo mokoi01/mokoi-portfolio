@@ -62,4 +62,5 @@ Contrast checked: ink on accent 6.67; accent-strong on white 4.90. Do **not** pu
 - Project cards show Problem, Solution, Role and Stack labels in uppercase, small, `--accent-strong`.
 - Stack cards are links (`a.stack-item`) to the official docs of each technology, with an ↗ glyph next to the name.
 - Footer shows the identity, copyright and a back-to-top link only.
+- Contact is a centred column (`max-width: 760px`): centred heading, two direct-contact cards (email, GitHub), then one full-width form panel. No side-by-side column, so nothing is left hanging.
 - Certificates are cover-only; the first four are `data-extra="false"` and the rest are hidden until the *See all* toggle. Tabs default to *Web*.

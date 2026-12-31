@@ -44,8 +44,8 @@ return [
     'journey' => [
         'eyebrow' => 'Perjalanan',
         'title' => 'Perjalanan',
-        'heading' => 'Empat tahun di SMK.',
-        'lead' => 'Dari halaman HTML pertama sampai proyek full-stack sekolah.',
+        'heading' => 'Perjalanan sejauh ini.',
+        'lead' => 'Dari satu sekolah ke sekolah berikutnya, dan proyek di antaranya.',
         'previous' => 'Sebelum SMK',
         'cert_link' => 'Lihat sertifikat',
     ],

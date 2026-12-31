@@ -44,8 +44,8 @@ return [
     'journey' => [
         'eyebrow' => 'Journey',
         'title' => 'Journey',
-        'heading' => 'Four years at SMK.',
-        'lead' => 'From the first HTML page to full-stack school projects.',
+        'heading' => 'The journey so far.',
+        'lead' => 'From school to school, and the projects in between.',
         'previous' => 'Before SMK',
         'cert_link' => 'See certificates',
     ],

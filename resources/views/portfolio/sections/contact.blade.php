@@ -9,22 +9,25 @@
             <p class="section-lead">{{ __('ui.contact.lead') }}</p>
         </header>
 
-        <div class="contact-grid">
-            <div class="contact-info reveal">
-                <dl class="contact-list">
-                    <div>
-                        <dt>{{ __('ui.contact.email_label') }}</dt>
-                        <dd><a href="mailto:{{ $contact['email'] }}">{{ $contact['email'] }}</a></dd>
-                    </div>
-                    <div>
-                        <dt>{{ __('ui.contact.github_label') }}</dt>
-                        <dd><a href="{{ $contact['github'] }}" target="_blank" rel="noopener noreferrer">{{ $contact['github_label'] }} ↗</a></dd>
-                    </div>
-                </dl>
-                <p class="contact-note">{{ __('ui.contact.privacy_note') }}</p>
-            </div>
+        <div class="contact-layout">
+            <ul class="contact-cards reveal">
+                <li>
+                    <a class="contact-card" href="mailto:{{ $contact['email'] }}">
+                        <span class="contact-card-label">{{ __('ui.contact.email_label') }}</span>
+                        <span class="contact-card-value">{{ $contact['email'] }}</span>
+                        <span class="contact-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="contact-card" href="{{ $contact['github'] }}" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-card-label">{{ __('ui.contact.github_label') }}</span>
+                        <span class="contact-card-value">{{ $contact['github_label'] }}</span>
+                        <span class="contact-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
 
-            <div class="contact-form-wrap reveal" style="--reveal-delay: 100ms">
+            <div class="contact-form-wrap reveal" style="--reveal-delay: 80ms">
                 <h3>{{ __('ui.contact.form_title') }}</h3>
 
                 @if(session('contact_success'))
@@ -81,6 +84,8 @@
                     </div>
                 </form>
             </div>
+
+            <p class="contact-note reveal">{{ __('ui.contact.privacy_note') }}</p>
         </div>
     </div>
 </section>

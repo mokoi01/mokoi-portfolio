@@ -97,10 +97,10 @@ return [
         ],
         [
             'year' => '2025',
-            'title' => ['en' => 'Laravel and React projects', 'id' => 'Proyek Laravel dan React'],
+            'title' => ['en' => 'Learning and exploring', 'id' => 'Belajar dan eksplorasi'],
             'text' => [
-                'en' => 'Built SimplePOS, MiniShop and Kafe Senja — Blade, Tailwind CSS, MySQL and React.',
-                'id' => 'Membangun SimplePOS, MiniShop, dan Kafe Senja — Blade, Tailwind CSS, MySQL, dan React.',
+                'en' => 'Learned Laravel, React and Tailwind CSS by building SimplePOS, MiniShop and Kafe Senja.',
+                'id' => 'Belajar Laravel, React, dan Tailwind CSS lewat SimplePOS, MiniShop, dan Kafe Senja.',
             ],
         ],
         [

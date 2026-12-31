@@ -179,7 +179,7 @@ class PortfolioTest extends TestCase
         $idResponse = $this->withSession(['locale' => 'id'])->get('/')->assertOk();
         $idResponse->assertSee('Tentang');
         $idResponse->assertSee('Tech stack &amp; tools', false);
-        $idResponse->assertSee('Empat tahun di SMK.');
+        $idResponse->assertSee('Perjalanan sejauh ini.');
         $idResponse->assertSee('Halo, saya');
         $idResponse->assertSee('Yang sudah saya bangun.');
         $idResponse->assertSee('Junior Full-Stack Developer');
