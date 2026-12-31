@@ -74,7 +74,11 @@ class CvBuilder
         $this->gap(4);
 
         $this->section($cv['education'] ?? 'Education');
-        $this->paragraph($profile['facts'][1]['value'] ?? '', 10);
+
+        foreach ($p['schooling'] ?? [] as $school) {
+            $this->paragraph($school['name'].' ('.($school['start'] ?? '').'–'.($school['end'] ?? '').')'.(isset($school['major']) ? ' — '.$school['major'] : ''), 10);
+        }
+
         $this->gap(4);
 
         $this->section($cv['projects'] ?? 'Selected Projects');
@@ -93,7 +97,7 @@ class CvBuilder
 
         if ($this->y > 110) {
             $this->section($cv['journey'] ?? 'Certificates & programmes');
-            foreach ($p['journey']['items'] as $item) {
+            foreach ($p['certificates'] ?? [] as $item) {
                 if ($this->y < self::BOTTOM_LIMIT + 24) {
                     break;
                 }

@@ -4,14 +4,13 @@
 <section class="section" id="contact" data-section="contact">
     <div class="wrap">
         <header class="section-head reveal">
-            <p class="eyebrow">{{ __('ui.contact.eyebrow') }}</p>
-            <h2 class="section-title">{{ __('ui.contact.title') }}</h2>
+            <p class="eyebrow"><span>05</span> {{ __('ui.contact.title') }}</p>
+            <h2 class="section-title">{{ __('ui.contact.heading') }}</h2>
             <p class="section-lead">{{ __('ui.contact.lead') }}</p>
         </header>
 
         <div class="contact-grid">
             <div class="contact-info reveal">
-                <h3>{{ __('ui.contact.direct_title') }}</h3>
                 <dl class="contact-list">
                     <div>
                         <dt>{{ __('ui.contact.email_label') }}</dt>

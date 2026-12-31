@@ -88,6 +88,7 @@ function initReveal() {
     const check = () => {
         const limit = window.innerHeight * 0.94;
         remaining = remaining.filter((node) => {
+            if (!node.isConnected) return false;
             const rect = node.getBoundingClientRect();
             if (rect.top < limit) {
                 node.classList.add('is-visible');
@@ -113,9 +114,71 @@ function initReveal() {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    // First paint: elements already on screen (the hero) animate in via CSS delay.
     requestAnimationFrame(check);
     window.setTimeout(check, 120);
+
+    // Expose so other modules (the filter) can show freshly revealed rows.
+    window.__portfolioReveal = () => {
+        requestAnimationFrame(check);
+        window.setTimeout(check, 60);
+    };
+}
+
+function initProjectFilter() {
+    const buttons = qsa('[data-filter]');
+    const list = qs('[data-project-list]');
+    const certList = qs('[data-certificate-list]');
+    const empty = qs('[data-filter-empty]');
+    if (!buttons.length || !list || !certList) return;
+
+    const items = () => qsa('[data-cats]', list);
+
+    // Swapping panels re-runs the reveal for the newly shown rows.
+    const revealAll = () => {
+        const panel = certList.hidden ? list : certList;
+        qsa('.reveal', panel).forEach((node) => node.classList.add('is-visible'));
+    };
+
+    const apply = (key) => {
+        buttons.forEach((btn) => {
+            const active = btn.dataset.filter === key;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        const showCerts = key === 'certificates';
+        list.hidden = showCerts;
+        certList.hidden = !showCerts;
+
+        if (showCerts) {
+            revealAll();
+            return;
+        }
+
+        let visible = 0;
+        items().forEach((item) => {
+            const cats = (item.dataset.cats || '').split(' ');
+            const show = key === 'all' || cats.includes(key);
+            item.hidden = !show;
+            if (show) visible += 1;
+        });
+        if (empty) empty.hidden = visible > 0;
+        revealAll();
+    };
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => apply(btn.dataset.filter));
+    });
+
+    // Links such as "See certificates" open the projects filter directly.
+    qsa('[data-open-filter]').forEach((link) => {
+        link.addEventListener('click', () => {
+            apply(link.dataset.openFilter);
+            const target = qs('#projects');
+            if (!target) return;
+            window.setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }), 0);
+        });
+    });
 }
 
 function boot() {
@@ -124,6 +187,7 @@ function boot() {
     initLocaleLink();
     initActiveNav();
     initReveal();
+    initProjectFilter();
 }
 
 if (document.readyState === 'loading') {

@@ -8,6 +8,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ __('ui.meta.title') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-mk-ink.png') }}">
+    <link rel="preload" href="{{ asset('fonts/inter-tight-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-serif-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -17,8 +19,9 @@
     <header class="site-header" data-site-header>
         <div class="wrap header-bar">
             <a class="brand" href="{{ route('home') }}#home" aria-label="{{ __('ui.header.brand_aria') }}">
-                <img class="brand-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="36" height="36">
+                <img class="brand-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="34" height="34">
                 <span class="brand-text">mokoi</span>
+                <span class="brand-meta">/ {{ __('ui.header.role') }}</span>
             </a>
 
             <nav class="primary-nav" aria-label="{{ __('ui.nav.label') }}">
@@ -62,10 +65,10 @@
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <div class="footer-id">
-                <img class="footer-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="28" height="28">
+                <img class="footer-logo" src="{{ asset($p['profile']['logo']) }}" alt="" width="26" height="26">
                 <div>
                     <p class="footer-name">{{ $p['profile']['name'] }}</p>
-                    <p class="footer-meta">{{ $p['profile']['role'] }} · {{ $p['profile']['location'] }}</p>
+                    <p class="footer-meta">{{ $p['profile']['role'] }} &middot; {{ $p['profile']['location'] }}</p>
                 </div>
             </div>
             <div class="footer-links">

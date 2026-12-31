@@ -83,9 +83,44 @@ class PortfolioTest extends TestCase
         }
     }
 
-    public function test_journey_timeline_lists_all_certificates(): void
+    public function test_journey_is_a_lifetime_line_of_schools(): void
     {
         $response = $this->get('/')->assertOk();
+
+        $response->assertSee('class="lifetime"', false);
+
+        foreach ([
+            'TK Darussalam',
+            'SDN Cangkuang 02',
+            'MTs Nurul Iman',
+            'SMKN 1 Katapang',
+            'Software Engineering (RPL)',
+            'Grade 12 · graduating 2027',
+        ] as $entry) {
+            $response->assertSee($entry);
+        }
+
+        // Years are computed in config, so the four stages stay in order.
+        $html = $response->getContent();
+        $positions = array_map(fn ($school) => strpos($html, 'lifetime-name">'.$school), [
+            'TK Darussalam', 'SDN Cangkuang 02', 'MTs Nurul Iman', 'SMKN 1 Katapang',
+        ]);
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions);
+        $this->assertNotContains(false, $positions);
+
+        foreach (['2011', '2013', '2019', '2024', '2027'] as $year) {
+            $response->assertSee($year);
+        }
+    }
+
+    public function test_certificates_live_inside_the_projects_filter(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        $response->assertSee('data-filter="certificates"', false);
+        $response->assertSee('data-certificate-list', false);
 
         foreach ([
             'Coding Camp 2026 powered by DBS Foundation',
@@ -98,13 +133,31 @@ class PortfolioTest extends TestCase
             'Belajar Dasar Cloud dan Gen AI di AWS',
             'Pengenalan ke Logika Pemrograman (Programming Logic 101)',
             'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
-            'SMKN 1 Katapang',
         ] as $entry) {
             $response->assertSee($entry);
         }
 
+        $this->assertSame(10, substr_count($response->getContent(), 'class="certificate reveal'));
         $response->assertSee('https://www.dicoding.com/certificates/NVP7NOVWVZR0', false);
-        $response->assertSee('class="timeline"', false);
+    }
+
+    public function test_projects_have_filter_buttons(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        foreach (['all', 'website', 'certificates'] as $key) {
+            $response->assertSee('data-filter="'.$key.'"', false);
+        }
+
+        // Only three filters, no tech-specific ones.
+        $this->assertSame(3, substr_count($response->getContent(), 'data-filter='));
+        foreach (['data-filter="web"', 'data-filter="laravel"', 'data-filter="react"', 'data-filter="experiment"'] as $gone) {
+            $response->assertDontSee($gone, false);
+        }
+
+        $response->assertSee('role="group"', false);
+        $response->assertSee('aria-pressed="true"', false);
+        $this->assertSame(9, substr_count($response->getContent(), 'data-cats="website"'));
     }
 
     public function test_projects_list_the_new_websites_with_learn_more(): void
@@ -126,6 +179,7 @@ class PortfolioTest extends TestCase
         }
 
         $this->assertSame(9, substr_count($response->getContent(), '<details class="project-more">'));
+        $this->assertSame(9, substr_count($response->getContent(), 'data-cats='));
         $response->assertSee('Learn more');
         $response->assertSee('Link not available yet');
 
@@ -147,9 +201,9 @@ class PortfolioTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('lang="id"', false);
-        $response->assertSee('01 — Tentang saya');
+        $response->assertSee('Tentang saya');
         $response->assertSee('Keahlian &amp; tools', false);
-        $response->assertSee('Garis waktu belajar saya');
+        $response->assertSee('Dari TK sampai kelas 12');
         $response->assertSee('Hubungi saya');
         $response->assertSee('Kaka Kendra Nugraha');
     }
