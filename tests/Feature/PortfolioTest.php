@@ -35,9 +35,23 @@ class PortfolioTest extends TestCase
         // The navbar links every section in the primary nav and the mobile menu.
         $html = $response->getContent();
         $nav = substr($html, strpos($html, '<nav class="primary-nav"'), strpos($html, '</nav>', strpos($html, '<nav class="primary-nav"')) - strpos($html, '<nav class="primary-nav"'));
-        foreach (['home', 'about', 'skills', 'journey', 'projects', 'contact'] as $section) {
+        foreach (['home', 'about', 'projects', 'contact'] as $section) {
             $this->assertStringContainsString('href="#'.$section.'"', $nav);
         }
+
+        // Only four links in the top nav: Skills and Journey live inside About.
+        $this->assertSame(4, substr_count($nav, 'data-nav-link'));
+        $this->assertStringNotContainsString('href="#skills"', $nav);
+        $this->assertStringNotContainsString('href="#journey"', $nav);
+        $this->assertSame(4, substr_count($html, 'data-mobile-link'));
+
+        // Skills and Journey are sub-blocks of About, not separate sections.
+        $about = substr($html, strpos($html, 'id="about"'), strpos($html, 'id="projects"') - strpos($html, 'id="about"'));
+        $this->assertStringContainsString('id="skills"', $about);
+        $this->assertStringContainsString('id="journey"', $about);
+        $this->assertSame(1, substr_count($html, 'data-section="about"'));
+        $this->assertStringNotContainsString('data-section="skills"', $html);
+        $this->assertStringNotContainsString('data-section="journey"', $html);
 
         // Hero buttons stay: Download CV + Contact me.
         $response->assertSee(route('cv.download'), false);
@@ -108,6 +122,26 @@ class PortfolioTest extends TestCase
         $this->assertStringContainsString('--lh-tight: 1.1', $css);
     }
 
+    public function test_footer_has_no_email_or_github_links(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $footer = substr($html, strpos($html, '<footer'), strpos($html, '</footer>') - strpos($html, '<footer'));
+
+        $this->assertStringNotContainsString('mailto:', $footer);
+        $this->assertStringNotContainsString('kenzoferdinan1@gmail.com', $footer);
+        $this->assertStringNotContainsString('github.com/mokoi01', $footer);
+        $this->assertStringNotContainsString('footer-links', $html);
+
+        // The name, role and back-to-top link stay.
+        $this->assertStringContainsString('Kaka Kendra Nugraha', $footer);
+        $this->assertStringContainsString('Back to top', $footer);
+
+        // Contact section still carries the real details.
+        $this->assertStringContainsString('mailto:kenzoferdinan1@gmail.com', $html);
+        $this->assertStringContainsString('https://github.com/mokoi01', $html);
+    }
+
     public function test_home_page_shows_real_contact_details_logo_and_photo(): void
     {
         $response = $this->get('/')->assertOk();
@@ -163,6 +197,27 @@ class PortfolioTest extends TestCase
             $response->assertSee('images/logos/'.$logo.'.svg');
             $this->assertFileExists(public_path('images/logos/'.$logo.'.svg'));
         }
+
+        // Every stack card links out to the official docs or home page.
+        $html = $response->getContent();
+        $links = [
+            'HTML' => 'https://developer.mozilla.org/en-US/docs/Web/HTML',
+            'CSS' => 'https://developer.mozilla.org/en-US/docs/Web/CSS',
+            'PHP' => 'https://www.php.net/docs.php',
+            'Laravel Blade' => 'https://laravel.com/docs/blade',
+            'React' => 'https://react.dev/',
+            'MySQL' => 'https://dev.mysql.com/doc/',
+            'Git' => 'https://git-scm.com/doc',
+            'GitHub' => 'https://docs.github.com/',
+            'Figma' => 'https://help.figma.com/',
+        ];
+
+        foreach ($links as $name => $url) {
+            $pattern = '/<a class="stack-item" href="'.preg_quote($url, '/').'" target="_blank" rel="noopener noreferrer">/';
+            $this->assertMatchesRegularExpression($pattern, $html, "{$name} should link to {$url}");
+        }
+
+        $this->assertSame(9, substr_count($html, 'class="stack-item"'));
     }
 
     public function test_projects_show_problem_solution_role_stack_and_buttons(): void
@@ -295,8 +350,8 @@ class PortfolioTest extends TestCase
 
     public function test_locale_switch_stores_locale_and_keeps_fragment(): void
     {
-        $this->get(route('locale.switch', ['locale' => 'id', 'fragment' => 'skills']))
-            ->assertRedirect(route('home').'#skills')
+        $this->get(route('locale.switch', ['locale' => 'id', 'fragment' => 'about']))
+            ->assertRedirect(route('home').'#about')
             ->assertSessionHas('locale', 'id');
 
         $this->get(route('locale.switch', ['locale' => 'en']))

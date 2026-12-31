@@ -26,8 +26,6 @@
             <nav class="primary-nav" aria-label="{{ __('ui.nav.label') }}">
                 <a href="#home" data-nav-link>{{ __('ui.nav.home') }}</a>
                 <a href="#about" data-nav-link>{{ __('ui.nav.about') }}</a>
-                <a href="#skills" data-nav-link>{{ __('ui.nav.skills') }}</a>
-                <a href="#journey" data-nav-link>{{ __('ui.nav.journey') }}</a>
                 <a href="#projects" data-nav-link>{{ __('ui.nav.projects') }}</a>
                 <a href="#contact" data-nav-link>{{ __('ui.nav.contact') }}</a>
             </nav>
@@ -51,8 +49,6 @@
             <div class="wrap mobile-menu-inner">
                 <a href="#home" data-mobile-link>{{ __('ui.nav.home') }}</a>
                 <a href="#about" data-mobile-link>{{ __('ui.nav.about') }}</a>
-                <a href="#skills" data-mobile-link>{{ __('ui.nav.skills') }}</a>
-                <a href="#journey" data-mobile-link>{{ __('ui.nav.journey') }}</a>
                 <a href="#projects" data-mobile-link>{{ __('ui.nav.projects') }}</a>
                 <a href="#contact" data-mobile-link>{{ __('ui.nav.contact') }}</a>
             </div>
@@ -71,10 +67,6 @@
                     <p class="footer-name">{{ $p['profile']['name'] }}</p>
                     <p class="footer-meta">{{ $p['profile']['role'] }} &middot; {{ $p['profile']['location'] }}</p>
                 </div>
-            </div>
-            <div class="footer-links">
-                <a href="mailto:{{ $p['contact']['email'] }}">{{ $p['contact']['email'] }}</a>
-                <a href="{{ $p['contact']['github'] }}" target="_blank" rel="noopener noreferrer">{{ $p['contact']['github_label'] }} ↗</a>
             </div>
             <div class="footer-bottom">
                 <p class="footer-copy">{{ __('ui.footer.rights', ['year' => date('Y')]) }} &middot; {{ __('ui.footer.built') }}</p>

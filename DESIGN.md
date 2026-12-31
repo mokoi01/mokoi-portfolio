@@ -51,7 +51,8 @@ Contrast checked: ink on accent 6.67; accent-strong on white 4.90. Do **not** pu
 
 - Hero grid `minmax(0, 55fr) minmax(0, 45fr)` on desktop; below 900px one column with the photo above the name (`order: -1`).
 - The hero photo is 4:5, capped at 360px so the 354×438 portrait is never upscaled, with a soft blob and a thin ring behind it.
-- Navbar is sticky and opaque, and `scroll-padding-top` keeps anchor targets clear of it.
+- Navbar is sticky and opaque, and `scroll-padding-top` keeps anchor targets clear of it. Four links (Home, About, Projects, Contact), centred with `position: absolute; left: 50%` inside `.header-bar`.
+- About holds two sub-blocks, Skills (`#skills`) and Journey (`#journey`), separated by a top border. They are not separate nav sections.
 - Touch targets are at least 44px in both directions.
 
 ## Component rules
@@ -59,4 +60,6 @@ Contrast checked: ink on accent 6.67; accent-strong on white 4.90. Do **not** pu
 - Buttons: primary filled accent, secondary outlined, tertiary text only, plus `.btn-sm` and the disabled `.btn-pending` (for Demo soon / Repo soon). Focus ring is a 2px `--accent-strong` outline with 2px offset.
 - Cards: white surface, 1px `--border`, radius `--radius-lg`, hover lifts 2px with the soft shadow at `0 14px 32px rgb(0 23 31 / 0.08)`.
 - Project cards show Problem, Solution, Role and Stack labels in uppercase, small, `--accent-strong`.
+- Stack cards are links (`a.stack-item`) to the official docs of each technology, with an ↗ glyph next to the name.
+- Footer shows the identity, copyright and a back-to-top link only.
 - Certificates are cover-only; the first four are `data-extra="false"` and the rest are hidden until the *See all* toggle. Tabs default to *Web*.

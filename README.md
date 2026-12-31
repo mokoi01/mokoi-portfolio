@@ -5,11 +5,11 @@ Portfolio website of **Kaka Kendra Nugraha (mokoi)** — Junior Full-Stack Devel
 Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** through Vite. The site is a single, light, information-first page:
 
 1. **Home** — greeting, name, role, photo, Download CV + Contact me
-2. **About** — profile and facts
-3. **Skills** — tech stack with logos
-4. **Journey** — four SMK milestones (2024–2027), earlier schools in one footnote
-5. **Projects** — one tab for the 9 web projects and one for the 10 certificates
-6. **Contact** — direct email/GitHub plus a validated, rate-limited message form
+2. **About** — profile, facts, then two sub-blocks: **Skills** (tech stack with logos, each linking to its official docs) and **Journey** (four SMK milestones, 2024–2027, earlier schools in one footnote)
+3. **Projects** — one tab for the 9 web projects and one for the 10 certificates
+4. **Contact** — direct email/GitHub plus a validated, rate-limited message form
+
+The navbar has four centred links: Home, About, Projects, Contact.
 
 ## Features
 
@@ -20,7 +20,8 @@ Built with **Laravel 13** (Blade, PHP 8.3, MySQL) and **Tailwind CSS v4** throug
 - **Projects**: the *Web* tab is default. Each project shows a screenshot or a monogram tile, then Problem, Solution, Role, Stack, a demo button and a GitHub link. Nine projects — SaBung, SimplePOS, Kafe Senja, MiniShop, Kasku, Omnichat-FE, Djapang, Jadwal Pelajaran, Game — of which two have screenshots and all but one have a repository.
 - **Certificates**: cover image only (no PDF downloads), max 4 shown at once with a *See all* button, plus a *Verify* link where the issuer provides one
 - Download CV: serves your own PDF from `public/cv/kaka-kendra-nugraha-cv.pdf` when present, otherwise generates a PDF CV from `config/portfolio.php`
-- Contact form saved to the database, spam honeypot, 5 messages/minute throttle, success and error messages
+- **Tech stack**: every card is a link to the official documentation or home page (MDN for HTML/CSS, php.net, Laravel docs for Blade, react.dev, MySQL docs, git-scm, docs.github.com, Figma help).
+- **Footer**: name, role, location, copyright and a back-to-top link only — no email or GitHub link (those live in Contact).
 
 ## Editing content
 

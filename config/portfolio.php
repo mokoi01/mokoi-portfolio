@@ -127,51 +127,61 @@ return [
 
     /*
     | Tech stack with logos. Logos live in public/images/logos/*.svg.
+    | Each item links to the official documentation or home page.
     */
     'stack' => [
         [
             'name' => 'HTML',
             'logo' => 'images/logos/html5.svg',
+            'url' => 'https://developer.mozilla.org/en-US/docs/Web/HTML',
             'note' => ['en' => 'Semantic page structure', 'id' => 'Struktur halaman semantik'],
         ],
         [
             'name' => 'CSS',
             'logo' => 'images/logos/css.svg',
+            'url' => 'https://developer.mozilla.org/en-US/docs/Web/CSS',
             'note' => ['en' => 'Responsive layout & styling', 'id' => 'Tata letak responsif & styling'],
         ],
         [
             'name' => 'PHP',
             'logo' => 'images/logos/php.svg',
+            'url' => 'https://www.php.net/docs.php',
             'note' => ['en' => 'Server-side logic', 'id' => 'Logika sisi server'],
         ],
         [
             'name' => 'Laravel Blade',
             'logo' => 'images/logos/blade.svg',
+            'url' => 'https://laravel.com/docs/blade',
             'note' => ['en' => 'Templating for web apps', 'id' => 'Templating untuk aplikasi web'],
         ],
         [
             'name' => 'React',
             'logo' => 'images/logos/react.svg',
+            'url' => 'https://react.dev/',
             'note' => ['en' => 'Component-based UI', 'id' => 'Antarmuka berbasis komponen'],
         ],
         [
             'name' => 'MySQL',
             'logo' => 'images/logos/mysql.svg',
+            'url' => 'https://dev.mysql.com/doc/',
             'note' => ['en' => 'Relational database', 'id' => 'Database relasional'],
         ],
         [
             'name' => 'Git',
             'logo' => 'images/logos/git.svg',
+            'url' => 'https://git-scm.com/doc',
             'note' => ['en' => 'Version control', 'id' => 'Kontrol versi'],
         ],
         [
             'name' => 'GitHub',
             'logo' => 'images/logos/github.svg',
+            'url' => 'https://docs.github.com/',
             'note' => ['en' => 'Repositories & collaboration', 'id' => 'Repositori & kolaborasi'],
         ],
         [
             'name' => 'Figma',
             'logo' => 'images/logos/figma.svg',
+            'url' => 'https://help.figma.com/',
             'note' => ['en' => 'Interface design before coding', 'id' => 'Desain antarmuka sebelum coding'],
         ],
     ],

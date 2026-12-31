@@ -233,6 +233,7 @@ ol {
 }
 
 .header-bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -271,6 +272,10 @@ ol {
 .primary-nav {
     display: flex;
     gap: 2px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .primary-nav a {
@@ -778,6 +783,43 @@ ol {
     }
 }
 
+/* Sub-sections inside About: Skills and Journey */
+.about-sub {
+    margin-top: 64px;
+    padding-top: 56px;
+    border-top: 1px solid var(--border);
+}
+
+.sub-head {
+    max-width: 60ch;
+    margin-bottom: 28px;
+}
+
+.sub-title {
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-heading);
+    letter-spacing: -0.02em;
+}
+
+.sub-lead {
+    margin-top: 8px;
+    font-size: var(--fs-base);
+    color: var(--text-muted);
+    max-width: 56ch;
+}
+
+@media (max-width: 640px) {
+    .about-sub {
+        margin-top: 48px;
+        padding-top: 40px;
+    }
+
+    .sub-head {
+        margin-bottom: 20px;
+    }
+}
+
 /* ==========================================================================
    Skills
    ========================================================================== */
@@ -795,13 +837,27 @@ ol {
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
+    color: var(--text);
     transition: border-color var(--dur-fast) ease, box-shadow var(--dur) ease, transform var(--dur) var(--ease-out);
 }
 
 .stack-item:hover {
+    color: var(--text);
     border-color: var(--accent);
     box-shadow: 0 12px 28px rgb(0 23 31 / 0.07);
     transform: translateY(-2px);
+}
+
+.stack-arrow {
+    display: inline-block;
+    font-size: 0.8em;
+    color: var(--text-faint);
+    transition: color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.stack-item:hover .stack-arrow {
+    color: var(--accent-strong);
+    transform: translate(2px, -2px);
 }
 
 .stack-logo {
@@ -1573,8 +1629,8 @@ ol {
 
 .footer-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 20px 32px;
+    grid-template-columns: 1fr;
+    gap: 20px;
     align-items: center;
 }
 
@@ -1600,22 +1656,7 @@ ol {
     color: var(--text-muted);
 }
 
-.footer-links {
-    display: grid;
-    justify-items: end;
-    font-size: var(--fs-sm);
-    text-align: right;
-}
-
-.footer-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: var(--fw-semibold);
-}
-
 .footer-bottom {
-    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1635,11 +1676,6 @@ ol {
 
 @media (max-width: 640px) {
     .footer-inner {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-links {
-        justify-items: start;
-        text-align: left;
+        gap: 16px;
     }
 }
